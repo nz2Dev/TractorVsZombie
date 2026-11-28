@@ -5,11 +5,13 @@ public struct ReloadWidgetState {
     public readonly WeaponCategory category;
     public readonly float progress;
     public readonly float cooldownDuration;
+    public readonly float cooldownRemaining;
 
-    public ReloadWidgetState(WeaponCategory category, float progress, float cooldownDuration) {
+    public ReloadWidgetState(WeaponCategory category, float progress, float cooldownDuration, float cooldownRemaining) {
         this.category = category;
         this.progress = progress;
         this.cooldownDuration = cooldownDuration;
+        this.cooldownRemaining = cooldownRemaining;
     }
 }
 

@@ -41,21 +41,29 @@ public class AimingController {
 
     private void UpdateReloadFeedback() {
         var grouped = new List<ReloadWidgetState>();
+        var categoriesWithReadyWeapons = new List<WeaponCategory>();
         foreach (var weaponId in model.ManuallyControlledWeapons) {
             var state = weaponController.ReadWeaponState(weaponId);
-            if (state.cooldownDuration <= 0f || state.cooldownRemaining <= 0f || state.category == null)
+            if (state.category == null)
                 continue;
+
+            if (state.cooldownDuration <= 0f || state.cooldownRemaining <= 0f) {
+                if (!categoriesWithReadyWeapons.Any(item => item.Equals(state.category)))
+                    categoriesWithReadyWeapons.Add(state.category);
+                continue;
+            }
 
             var categoryIndex = grouped.FindIndex(item => item.category.Equals(state.category));
             var progress = state.cooldownRemaining / state.cooldownDuration;
             if (categoryIndex < 0) {
-                grouped.Add(new ReloadWidgetState(state.category, progress, state.cooldownDuration));
-            } else if (state.cooldownDuration > grouped[categoryIndex].cooldownDuration) {
-                grouped[categoryIndex] = new ReloadWidgetState(state.category, progress, state.cooldownDuration);
+                grouped.Add(new ReloadWidgetState(state.category, progress, state.cooldownDuration, state.cooldownRemaining));
+            } else if (state.cooldownRemaining < grouped[categoryIndex].cooldownRemaining) {
+                grouped[categoryIndex] = new ReloadWidgetState(state.category, progress, state.cooldownDuration, state.cooldownRemaining);
             }
         }
 
-        grouped.Sort((left, right) => right.cooldownDuration.CompareTo(left.cooldownDuration));
+        grouped.RemoveAll(item => categoriesWithReadyWeapons.Any(category => category.Equals(item.category)));
+        grouped.Sort((left, right) => left.cooldownRemaining.CompareTo(right.cooldownRemaining));
         view.UpdateReloadWidgets(grouped, model.AimInput.position);
     }
 
