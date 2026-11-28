@@ -48,7 +48,9 @@ public class WeaponController {
             position = weapon.Position,
             aimConfig = weapon.Config.aimConfig,
             aimPoint = weapon.AimPoint,
-            category = weapon.Category
+            category = weapon.Category,
+            cooldownDuration = weapon.Config.cooldownSec,
+            cooldownRemaining = Mathf.Clamp(weapon.LastShootTime + weapon.Config.cooldownSec - Time.time, 0f, weapon.Config.cooldownSec)
         };
     }
 

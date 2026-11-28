@@ -1,9 +1,24 @@
 using UnityEngine;
+using System.Collections.Generic;
+
+public struct ReloadWidgetState {
+    public readonly WeaponCategory category;
+    public readonly float progress;
+    public readonly float cooldownDuration;
+
+    public ReloadWidgetState(WeaponCategory category, float progress, float cooldownDuration) {
+        this.category = category;
+        this.progress = progress;
+        this.cooldownDuration = cooldownDuration;
+    }
+}
 
 public class AimingView {
 
     private GameObject aimVisuals;
     private bool hideCursorWhenAiming;
+    private ReloadWidget reloadWidget;
+    private ReloadWidget reloadWidgetPrefab;
 
     private readonly CameraManager cameraManager;
 
@@ -30,6 +45,21 @@ public class AimingView {
 
     internal void UpdateAim(Vector3 aimPoint) {
         aimVisuals.transform.position = aimPoint;
+    }
+
+    internal void SetReloadWidgetPrefab(ReloadWidget prefab) {
+        reloadWidgetPrefab = prefab;
+    }
+
+    internal void UpdateReloadWidgets(IReadOnlyList<ReloadWidgetState> states, Vector3 aimPoint) {
+        if (reloadWidgetPrefab == null)
+            return;
+
+        if (reloadWidget == null)
+            reloadWidget = GameObject.Instantiate(reloadWidgetPrefab);
+
+        reloadWidget.transform.position = aimPoint + Vector3.up * 0.05f;
+        reloadWidget.SetStates(states);
     }
 
 }

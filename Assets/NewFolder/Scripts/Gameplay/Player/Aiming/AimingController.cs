@@ -24,17 +24,39 @@ public class AimingController {
 
     public void Init(AimingPrototype prototype) {
         view.SetAimVisuals(prototype.aimVisualsPrefab, prototype.hideCursorWhenVisible);
+        view.SetReloadWidgetPrefab(prototype.reloadWidgetPrefab);
     }
 
     public void Update() {
-        UpdateAimVisibility();
         ComputeAimInput();
+        UpdateAimVisibility();
         ComputeFireInput();
         OperateWeapons();
     }
 
     private void UpdateAimVisibility() {
         view.SetAimVisible(model.ManuallyControlledWeapons.Count > 0);
+        UpdateReloadFeedback();
+    }
+
+    private void UpdateReloadFeedback() {
+        var grouped = new List<ReloadWidgetState>();
+        foreach (var weaponId in model.ManuallyControlledWeapons) {
+            var state = weaponController.ReadWeaponState(weaponId);
+            if (state.cooldownDuration <= 0f || state.cooldownRemaining <= 0f || state.category == null)
+                continue;
+
+            var categoryIndex = grouped.FindIndex(item => item.category.Equals(state.category));
+            var progress = state.cooldownRemaining / state.cooldownDuration;
+            if (categoryIndex < 0) {
+                grouped.Add(new ReloadWidgetState(state.category, progress, state.cooldownDuration));
+            } else if (state.cooldownDuration > grouped[categoryIndex].cooldownDuration) {
+                grouped[categoryIndex] = new ReloadWidgetState(state.category, progress, state.cooldownDuration);
+            }
+        }
+
+        grouped.Sort((left, right) => right.cooldownDuration.CompareTo(left.cooldownDuration));
+        view.UpdateReloadWidgets(grouped, model.AimInput.position);
     }
 
     public void SetAutoControlled(IEnumerable<int> weaponIds) {
