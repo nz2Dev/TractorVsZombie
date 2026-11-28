@@ -11,6 +11,7 @@ public class TruckOutlineDisplay : MonoBehaviour {
     [SerializeField] private SpriteRenderer bulletRenderer;
     [SerializeField] private Color defaultBulletTint;
     [SerializeField] private Color activeBulletTint;
+    [SerializeField] private bool showSelectedOutline;
 
     public Vector3 Position {
         set {
@@ -36,10 +37,15 @@ public class TruckOutlineDisplay : MonoBehaviour {
     }
 
     public void ShowSelectedOutline() {
-        ringRenderer.gameObject.SetActive(true);
-        ringRenderer.colorGradient = defaultRingGradient;
-        bulletRenderer.gameObject.SetActive(true);
-        bulletRenderer.color = defaultBulletTint;
+        if (showSelectedOutline) {
+            ringRenderer.gameObject.SetActive(true);
+            ringRenderer.colorGradient = defaultRingGradient;
+            bulletRenderer.gameObject.SetActive(true);
+            bulletRenderer.color = defaultBulletTint;
+        } else {
+            ringRenderer.gameObject.SetActive(false);
+            bulletRenderer.gameObject.SetActive(false);
+        }
     }
 
     public void ShowActiveOutline() {

@@ -26072,6 +26072,7 @@ MonoBehaviour:
   bulletRenderer: {fileID: 453714116}
   defaultBulletTint: {r: 1, g: 1, b: 1, a: 1}
   activeBulletTint: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  showSelectedOutline: 0
 --- !u!43 &996995011
 Mesh:
   m_ObjectHideFlags: 0
@@ -52540,7 +52541,7 @@ PrefabInstance:
       objectReference: {fileID: 1106500881}
     - target: {fileID: 3715936134110833867, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 5204
+      value: 5207
       objectReference: {fileID: 0}
     - target: {fileID: 3902048635732431051, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_Name
@@ -52556,7 +52557,7 @@ PrefabInstance:
       objectReference: {fileID: 717761981}
     - target: {fileID: 3995790071150967799, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 5204
+      value: 5207
       objectReference: {fileID: 0}
     - target: {fileID: 4231372914453914694, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_LocalPosition.z
@@ -52568,7 +52569,7 @@ PrefabInstance:
       objectReference: {fileID: 1292005269}
     - target: {fileID: 4403027929564642176, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 5204
+      value: 5207
       objectReference: {fileID: 0}
     - target: {fileID: 4467582496806803670, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_LocalPosition.z
@@ -52608,7 +52609,7 @@ PrefabInstance:
       objectReference: {fileID: 1266933477}
     - target: {fileID: 4599031156055082105, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 5204
+      value: 5207
       objectReference: {fileID: 0}
     - target: {fileID: 5377620666268941220, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_fontSizeBase
@@ -52648,7 +52649,7 @@ PrefabInstance:
       objectReference: {fileID: 1961398710}
     - target: {fileID: 8700669035646066024, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 1102
+      value: 1105
       objectReference: {fileID: 0}
     - target: {fileID: 8749679749334469805, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_LocalPosition.z
