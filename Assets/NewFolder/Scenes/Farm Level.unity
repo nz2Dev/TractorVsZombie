@@ -13796,6 +13796,7 @@ MonoBehaviour:
     config: {fileID: 11400000, guid: 76193696b3051417a884b42c2a210830, type: 2}
   selectingSource:
     optionTemplate: {fileID: 9197481963319205126, guid: e507624c53d42497a912cade90ecf1eb, type: 3}
+    mouseWheelIncludesUnselectedState: 0
   initialLoadoutSources: []
   initTruckSource: {fileID: 1117709943}
   initialPlatformCount: 1
@@ -52541,7 +52542,7 @@ PrefabInstance:
       objectReference: {fileID: 1106500881}
     - target: {fileID: 3715936134110833867, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 5207
+      value: 5210
       objectReference: {fileID: 0}
     - target: {fileID: 3902048635732431051, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_Name
@@ -52557,7 +52558,7 @@ PrefabInstance:
       objectReference: {fileID: 717761981}
     - target: {fileID: 3995790071150967799, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 5207
+      value: 5210
       objectReference: {fileID: 0}
     - target: {fileID: 4231372914453914694, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_LocalPosition.z
@@ -52569,7 +52570,7 @@ PrefabInstance:
       objectReference: {fileID: 1292005269}
     - target: {fileID: 4403027929564642176, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 5207
+      value: 5210
       objectReference: {fileID: 0}
     - target: {fileID: 4467582496806803670, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_LocalPosition.z
@@ -52609,7 +52610,7 @@ PrefabInstance:
       objectReference: {fileID: 1266933477}
     - target: {fileID: 4599031156055082105, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 5207
+      value: 5210
       objectReference: {fileID: 0}
     - target: {fileID: 5377620666268941220, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_fontSizeBase
@@ -52649,7 +52650,7 @@ PrefabInstance:
       objectReference: {fileID: 1961398710}
     - target: {fileID: 8700669035646066024, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 1105
+      value: 1108
       objectReference: {fileID: 0}
     - target: {fileID: 8749679749334469805, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_LocalPosition.z

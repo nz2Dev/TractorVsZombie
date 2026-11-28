@@ -100,17 +100,21 @@ public class SelectingController {
         bool selectionChanged = false;
 
         if (ReadMouseWheelDelta(out var wheelDelta)) {
-            selectionChanged = true;
-            var direction = wheelDelta > 0 ? 1 : -1;
-            var statesCount = model.Categories.Count + 1;
-            model.SelectedCategoryState =
-                (model.SelectedCategoryState + direction + statesCount)
-                % statesCount;
+            var statesCount = model.Categories.Count +
+                (prototype.mouseWheelIncludesUnselectedState ? 1 : 0);
+            
+            if (statesCount > 0) {
+                selectionChanged = true;
+                var direction = wheelDelta > 0 ? 1 : -1;
+                model.SelectedCategoryState =
+                    (model.SelectedCategoryState + direction + statesCount)
+                    % statesCount;
 
-            model.SelectedCategories.Clear();
-            if (model.SelectedCategoryState > 0) {
-                var selectedIndex = model.SelectedCategoryState - 1;
-                model.SelectedCategories.Add(model.Categories[selectedIndex]);
+                model.SelectedCategories.Clear();
+                var selectedIndex = model.SelectedCategoryState - (prototype.mouseWheelIncludesUnselectedState ? 1 : 0);
+                if (selectedIndex >= 0) {
+                    model.SelectedCategories.Add(model.Categories[selectedIndex]);
+                }
             }
         }
 
