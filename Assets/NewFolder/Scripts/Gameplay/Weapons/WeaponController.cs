@@ -52,6 +52,10 @@ public class WeaponController {
         };
     }
 
+    public FactionState ReadWeaponFaction(int weaponId) {
+        return factionRegistry.ReadState(registry[weaponId].FactionId);
+    }
+
     public void AimWeapon(int weaponId, Vector3 target) {
         var weapon = registry[weaponId];
         var aimInput = new AimInput { deltaTime = Time.deltaTime, position = weapon.Position, previousAim = weapon.AimPoint, targetAim = target };

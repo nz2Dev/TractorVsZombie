@@ -226,17 +226,19 @@ public class GameBootstrapper : MonoBehaviour {
             new HeadquarterBuildingView(cameraManager)
         );
 
-        var assemblingController = new AssemblingController(new AssemblingView(), platformController, truckController, vehicleSystem);
+        var assemblingController = new AssemblingController(new AssemblingView(), 
+            platformController, truckController, vehicleSystem);
+        var aimingController = new AimingController(new AimingView(cameraManager), 
+            weaponController, hitboxSystem, collisionService);
         var loaderController = new LoaderController(platformController, assemblingController);
         var selectingController = new SelectingController(new SelectingView(uiDocument), platformUI, 
-            truckUI, assemblingController, platformController, truckController);
+            truckUI, assemblingController, platformController, truckController, aimingController);
         playerController = new PlayerController(
             new DrivingController(truckController, vehicleSystem, platformController, assemblingController),
             assemblingController,
             loaderController,
             selectingController,
-            new AimingController(new AimingView(cameraManager), platformController, weaponController, hitboxSystem, collisionService,
-                assemblingController, selectingController, truckController),
+            aimingController,
             new CollectingController(rewardController, assemblingController, loaderController),
             new CameraController(new CameraView(cameraManager), assemblingController)
         );

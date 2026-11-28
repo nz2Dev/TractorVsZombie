@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+
+using NUnit.Framework;
 
 using UnityEngine;
 
@@ -10,19 +13,22 @@ public class SelectingController {
     private readonly AssemblingController assemblingController;
     private readonly PlatformController platformController;
     private readonly TruckController truckController;
+    private readonly AimingController aimingController;
 
     private readonly SelectingView view;
     private readonly SelectingModel model;
     private SelectionPrototype prototype;
 
     public SelectingController(SelectingView view, PlatformUI platformUI,
-        TruckUI truckUI, AssemblingController assemblingController, PlatformController platformController, TruckController truckController) {
+        TruckUI truckUI, AssemblingController assemblingController,
+        PlatformController platformController, TruckController truckController, AimingController aimingController) {
         this.view = view;
         this.platformUI = platformUI;
         this.truckUI = truckUI;
         this.assemblingController = assemblingController;
         this.platformController = platformController;
         this.truckController = truckController;
+        this.aimingController = aimingController;
         model = new();
     }
 
@@ -36,7 +42,7 @@ public class SelectingController {
 
     public void Update() {
         SynchronizeOptions();
-        ReadSelectionInput();
+        ReadInput();
     }
 
     private void SynchronizeOptions() {
@@ -90,8 +96,11 @@ public class SelectingController {
         }
     }
 
-    private void ReadSelectionInput() {
+    private void ReadInput() {
+        bool selectionChanged = false;
+
         if (ReadMouseWheelDelta(out var wheelDelta)) {
+            selectionChanged = true;
             var direction = wheelDelta > 0 ? 1 : -1;
             var statesCount = model.Categories.Count + 1;
             model.SelectedCategoryState =
@@ -103,11 +112,10 @@ public class SelectingController {
                 var selectedIndex = model.SelectedCategoryState - 1;
                 model.SelectedCategories.Add(model.Categories[selectedIndex]);
             }
-
-            OnSelectionChanged();
         }
 
         if (ReadSelectionIndexPressed(out var pressedIndex)) {
+            selectionChanged = true;
             if (pressedIndex >= model.Categories.Count)
                 return;
 
@@ -116,7 +124,16 @@ public class SelectingController {
                 model.SelectedCategories.Add(pressedCategory);
                 model.SelectedCategoryState = pressedIndex;
             }
-            
+        }
+
+        var previousActivation = model.SelectionActivated;
+        var activationInput = ReadActivationKey();
+        model.SelectionActivated = activationInput;
+        if (previousActivation != activationInput) {
+            selectionChanged = true;
+        }
+
+        if (selectionChanged) {
             OnSelectionChanged();
         }
     }
@@ -151,6 +168,23 @@ public class SelectingController {
         foreach (var category in model.SelectedCategories) {
             view.ShowCategorySelected(category);
         }
+
+        if (model.SelectionActivated) {
+            aimingController.SetManuallyControlled(
+                model.SelectedOptions
+                    .Select(GetOptionWeaponId));
+            aimingController.SetAutoControlled(
+                model.Options
+                    .Where(option => !model.SelectedOptions.Contains(option))
+                    .Select(GetOptionWeaponId)
+                    .Where(weaponId => weaponId >= 0));
+        } else {
+            aimingController.SetManuallyControlled(Enumerable.Empty<int>());
+            aimingController.SetAutoControlled(
+                model.Options
+                    .Select(GetOptionWeaponId)
+                    .Where(weaponId => weaponId >= 0));
+        }
     }
 
     private int CountCategoryOptions(WeaponCategory category) {
@@ -159,6 +193,17 @@ public class SelectingController {
 
     private bool IsSelected(SelectionOption option) 
         => model.SelectedOptions.Contains(option);
+
+    private int GetOptionWeaponId(SelectionOption option) {
+        if (option.entityType == SelectionEntityType.Platform) {
+            var platfomrState = platformController.ReadPlatformState(option.entityId);
+            return platfomrState.hasLoadout ? platfomrState.loadoutState.weaponId : -1;
+        } else if (option.entityType == SelectionEntityType.Truck) {
+            return truckController.ReadState().attachmentState.weaponId;
+        } else {
+            throw new Exception();
+        }
+    }
 
     private WeaponCategory GetOptionCategory(SelectionOption option) {
         if (option.entityType == SelectionEntityType.Platform) {
@@ -187,6 +232,10 @@ public class SelectingController {
     private bool ReadMouseWheelDelta(out float delta) {
         delta = Input.mouseScrollDelta.y;
         return delta != 0;
+    }
+
+    private bool ReadActivationKey() {
+        return Input.GetKey(KeyCode.Mouse1);
     }
 
 }
