@@ -55,7 +55,7 @@ public class AimingController {
             // direction = (mouseHitPoint - assemblingController.HeadPosition).normalized,
             height = 1
         };
-        view.UpdateAim(model.AimInput);
+        view.UpdateAim(model.AimInput.position);
     }
 
     private void OperateWeapons() {

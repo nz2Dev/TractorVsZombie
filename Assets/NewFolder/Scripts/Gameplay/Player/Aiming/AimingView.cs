@@ -2,8 +2,7 @@ using UnityEngine;
 
 public class AimingView {
     
-    private AimVisuals aimVisuals;
-    private bool isAimVisible;
+    private GameObject aimVisuals;
 
     private readonly CameraManager cameraManager;
 
@@ -11,28 +10,21 @@ public class AimingView {
         this.cameraManager = cameraManager;
     }
 
-    internal void SetAimVisuals(AimVisuals aimVisualsPrefab) {
+    internal void SetAimVisuals(GameObject aimVisualsPrefab) {
         aimVisuals = GameObject.Instantiate(aimVisualsPrefab);
-        aimVisuals.HideSelf();
-        isAimVisible = false;
+        aimVisuals.SetActive(false);
     }
 
     internal void SetAimVisible(bool visible) {
-        if (isAimVisible == visible)
-            return;
-        isAimVisible = visible;
-        if (visible)
-            aimVisuals.ShowSelf();
-        else
-            aimVisuals.HideSelf();
+        aimVisuals.SetActive(visible);
     }
 
     internal Ray GetCameraRay(Vector2 screenPoint) {
         return cameraManager.GetActiveCamera().ScreenPointToRay(screenPoint);
     }
 
-    internal void UpdateAim(TopDownAimInput aimInput) {
-        aimVisuals.Transform(aimInput);
+    internal void UpdateAim(Vector3 aimPoint) {
+        aimVisuals.transform.position = aimPoint;
     }
 
 }

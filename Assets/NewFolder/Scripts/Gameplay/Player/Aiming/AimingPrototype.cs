@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public struct AimingPrototype {
-    public AimVisuals aimVisualsPrefab;
+    public GameObject aimVisualsPrefab;
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 [Serializable]
 public struct AimingSource {
     
-    [SerializeField] private AimVisuals aimVisualsPrefab;
+    [SerializeField] private GameObject aimVisualsPrefab;
     
     public AimingPrototype Get() {
         return new AimingPrototype {
