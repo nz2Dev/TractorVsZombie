@@ -34,8 +34,8 @@ public class AimingController {
     }
 
     public void Update() {
+        view.SetAimVisible(selectingController.HasSelection && ReadActivationKey());
         ComputeAimInput();
-        view.SetAimVisible(selectingController.HasSelection);
         OperateUnits();
     }
 
@@ -79,7 +79,7 @@ public class AimingController {
             factionState = truckState.factionState;
         }
 
-        if (selectingController.SelectedOptions.Contains(option))
+        if (selectingController.SelectedOptions.Contains(option) && ReadActivationKey())
             OperateFromInput(weaponId);
         else
             OperateAutomatically(weaponId, weaponState, factionState);
@@ -96,6 +96,10 @@ public class AimingController {
             var nearestPosition = hitboxSystem.GetPosition(nearestHitboxId);
             weaponController.AimWeapon(weaponId, nearestPosition + 0.5f * Vector3.up);
         }
+    }
+
+    private bool ReadActivationKey() {
+        return Input.GetKey(KeyCode.Mouse1);
     }
 
 }
