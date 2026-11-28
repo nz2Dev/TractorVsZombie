@@ -70,17 +70,17 @@ public class PlatformUI {
 
     public void UpdateHealthBar(int platformId, HealthState healthState) {
         var statsDisplay = statsRegistry[platformId];
-        statsDisplay.ShowHealthBar(healthState.health, healthState.maxHealth);
+        statsDisplay.SetHealthBar(healthState.health, healthState.maxHealth);
     }
 
-    public void HideHealthBar(int platformId) {
+    public void ShowSelectionHighlight(int platformId, bool show) {
         var statsDisplay = statsRegistry[platformId];
-        statsDisplay.HideHealthBar();
+        statsDisplay.ShowSelectionHighlight(show);
     }
 
-    public void ShowBulletIcon(int platformId, bool show) {
+    public void ShowSelectionHighlightActivated(int platformId) {
         var statsDisplay = statsRegistry[platformId];
-        statsDisplay.BulletIconDisplayed = show;
+        statsDisplay.ShowSelectionHighlightActivated();
     }
 
     public void SetBulletIcon(int platformId, Sprite sprite) {
@@ -93,4 +93,8 @@ public class PlatformUI {
         statsDisplay.SetDurabilityBar(carryingState.durability, carryingState.maxDurability);
     }
 
+    internal void ShowLoadoutDisplayed(int platformId, bool displayed) {
+        var statsDisplay = statsRegistry[platformId];
+        statsDisplay.LoadoutDisplayed = displayed;
+    }
 }

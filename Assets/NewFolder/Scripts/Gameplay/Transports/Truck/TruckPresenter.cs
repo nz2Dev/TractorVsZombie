@@ -37,7 +37,6 @@ public class TruckPresenter {
         ui.UpdateAimPoint(attachmentState.weaponState.aimPoint);
         ui.SetBulletIcon(attachmentState.weaponState.category.bulletImage);
         ui.SetAimIcon(attachmentState.weaponState.category.bulletImage);
-        ui.ShowBulletIcon(true);
 
         audio.UpdateEngineSound(truckId, vehiclePose.position, vehicleState.motorRev);
         if (ramState.receivedContacts > 0) {

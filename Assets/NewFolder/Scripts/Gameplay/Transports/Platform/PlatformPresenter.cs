@@ -27,7 +27,7 @@ public class PlatformPresenter {
         ui.UpdatePose(platformId, vehiclePose.position, vehiclePose.rotation * Vector3.forward);
         ui.UpdateDurability(platformId, carryingState);
 
-        ui.ShowBulletIcon(platformId, carryingState.hasLoadout);
+        ui.ShowLoadoutDisplayed(platformId, carryingState.hasLoadout);
         if (carryingState.hasLoadout) {
             ui.SetAimIcon(platformId, carryingState.loadoutState.weaponState.category.bulletImage);
             ui.SetBulletIcon(platformId, carryingState.loadoutState.weaponState.category.bulletImage);
@@ -36,8 +36,6 @@ public class PlatformPresenter {
         if (carryingState.hasLoadout) {
             ui.UpdateHealthBar(platformId, carryingState.loadoutState.healthState);
             ui.UpdateAimPoint(platformId, carryingState.loadoutState.weaponState.aimPoint);
-        } else {
-            ui.HideHealthBar(platformId);
         }
     }
 }

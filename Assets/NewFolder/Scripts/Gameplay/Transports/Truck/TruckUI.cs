@@ -67,8 +67,12 @@ public class TruckUI {
         statsDisplay.HideHealthBar();
     }
 
-    public void ShowBulletIcon(bool show) {
-        statsDisplay.BulletIconDisplayed = show;
+    public void ShowSelectionHighlight(bool show) {
+        statsDisplay.ShowSelectionHighlight(show);
+    }
+
+    public void ShowSelectionHighlightActivated() {
+        statsDisplay.ShowSelectionHighlightActivated();
     }
 
     public void SetBulletIcon(Sprite sprite) {

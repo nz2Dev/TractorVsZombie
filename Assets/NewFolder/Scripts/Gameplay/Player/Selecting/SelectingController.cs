@@ -152,22 +152,27 @@ public class SelectingController {
                 if (IsSelected(option)) {
                     if (model.SelectionActivated) {
                         platformUI.ShowActiveOutline(option.entityId);
+                        platformUI.ShowSelectionHighlightActivated(option.entityId);
                     } else {
                         platformUI.ShowSelectedOutline(option.entityId);
+                        platformUI.ShowSelectionHighlight(option.entityId, true);
                     }
                 } else {
                     platformUI.ShowNoOutline(option.entityId);
-                    var optionCategory = GetOptionCategory(option);
+                    platformUI.ShowSelectionHighlight(option.entityId, false);
                 }
             } else {
                 if (IsSelected(option)) {
                     if (model.SelectionActivated) {
                         truckUI.ShowActiveOutline();
+                        truckUI.ShowSelectionHighlightActivated();
                     } else {
                         truckUI.ShowSelectedOutline();
+                        truckUI.ShowSelectionHighlight(true);
                     }
                 } else {
                     truckUI.ShowNoOutline();
+                    truckUI.ShowSelectionHighlight(false);
                 }
             }
         }    
