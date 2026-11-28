@@ -83,13 +83,16 @@ public class AimingController {
     }
 
     private void OperateAutomatically(int weaponId, WeaponState weaponState, FactionState factionState) {
-        var searchRadius = weaponState.aimConfig.range; // ?? where does radius filter should happen? here or in proximity service?
         var searchFaction = !factionState.alie;
         if (hitboxSystem.QueryNearest(weaponState.position, searchFaction, out var nearestHitboxId)) {
             var nearestPosition = hitboxSystem.GetPosition(nearestHitboxId);
+            var reachability = weaponState.aimConfig.range;
+            if ((nearestPosition - weaponState.position).sqrMagnitude > reachability * reachability)
+                return;
+
             weaponController.AimWeapon(weaponId, nearestPosition + 0.5f * Vector3.up);
+            weaponController.Fire(weaponId);
         }
-        weaponController.Fire(weaponId);
     }
 
 }
