@@ -664,6 +664,7 @@ MonoBehaviour:
   bulletRenderer: {fileID: 6517454168022332135}
   defaultBulletTint: {r: 1, g: 1, b: 1, a: 1}
   activeBulletTint: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  showSelectedOutline: 0
 --- !u!1 &3966264776151119654
 GameObject:
   m_ObjectHideFlags: 0

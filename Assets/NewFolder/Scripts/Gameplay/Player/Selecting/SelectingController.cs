@@ -179,7 +179,11 @@ public class SelectingController {
 
         view.ShowNoOptionSelected();
         foreach (var category in model.SelectedCategories) {
-            view.ShowCategorySelected(category);
+            if (model.SelectionActivated) {
+                view.ShowCategoryActivated(category);
+            } else {
+                view.ShowCategorySelected(category);
+            }
         }
 
         if (model.SelectionActivated) {

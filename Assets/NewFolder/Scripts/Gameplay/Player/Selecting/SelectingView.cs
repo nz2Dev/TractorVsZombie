@@ -26,6 +26,11 @@ public class SelectingView {
         container.Remove(display.Root);
     }
 
+    internal void ShowCategoryActivated(WeaponCategory key) {
+        var display = binding[key];
+        display.SetAccentState(SelectionOptionDisplay.AccentState.Active);
+    }
+
     internal void ShowCategorySelected(WeaponCategory key) {
         var display = binding[key];
         display.SetAccentState(SelectionOptionDisplay.AccentState.Selected);
