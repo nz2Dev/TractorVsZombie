@@ -29,6 +29,7 @@ public class AimingController {
     public void Update() {
         UpdateAimVisibility();
         ComputeAimInput();
+        ComputeFireInput();
         OperateWeapons();
     }
 
@@ -58,6 +59,10 @@ public class AimingController {
         view.UpdateAim(model.AimInput.position);
     }
 
+    private void ComputeFireInput() {
+        model.FireInput = Input.GetMouseButton(0);
+    }
+
     private void OperateWeapons() {
         foreach (var weaponId in model.AutoControlledWeapons) {
             var weaponState = weaponController.ReadWeaponState(weaponId);
@@ -66,13 +71,15 @@ public class AimingController {
         }
 
         foreach (var weaponId in model.ManuallyControlledWeapons) {
-            var weaponState = weaponController.ReadWeaponState(weaponId);
             OperateFromInput(weaponId);
         }
     }
 
     private void OperateFromInput(int weaponId) {
         weaponController.AimWeapon(weaponId, model.AimInput.position + Vector3.up * model.AimInput.height);
+        if (model.FireInput) {
+            weaponController.Fire(weaponId);
+        }
     }
 
     private void OperateAutomatically(int weaponId, WeaponState weaponState, FactionState factionState) {
@@ -82,6 +89,7 @@ public class AimingController {
             var nearestPosition = hitboxSystem.GetPosition(nearestHitboxId);
             weaponController.AimWeapon(weaponId, nearestPosition + 0.5f * Vector3.up);
         }
+        weaponController.Fire(weaponId);
     }
 
 }

@@ -20,5 +20,6 @@ public class WeaponModel {
     public Vector3 BallisticLaunchOffset { get; set; }
     public Vector3 AimPoint { get; set; }
     public float LastShootTime { get; set; }
+    public bool FireRequested { get; set; }
     
 }

@@ -63,6 +63,10 @@ public class WeaponController {
         view.UpdateAim(weapon.Id, weapon.AimPoint, weapon.BallisticPrototype);
     }
 
+    public void Fire(int weaponId) {
+        registry[weaponId].FireRequested = true;
+    }
+
     public void MoveWeapon(int weaponId, Vector3 position) {
         var weapon = registry[weaponId];
         weapon.Position = position;
@@ -76,6 +80,11 @@ public class WeaponController {
 
     private void UpdateFire() {
         foreach (var model in registry.Values) {
+            if (!model.FireRequested) {
+                continue;
+            }
+
+            model.FireRequested = false;
             if (model.LastShootTime + model.Config.cooldownSec < Time.time) {
                 model.LastShootTime = Time.time;
                 FireBallistic(model);
