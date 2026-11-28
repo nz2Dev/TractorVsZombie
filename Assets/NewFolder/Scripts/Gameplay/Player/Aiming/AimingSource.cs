@@ -6,10 +6,12 @@ using UnityEngine;
 public struct AimingSource {
     
     [SerializeField] private GameObject aimVisualsPrefab;
+    [SerializeField] private bool hideCursorWhenVisible;
     
     public AimingPrototype Get() {
         return new AimingPrototype {
-            aimVisualsPrefab = aimVisualsPrefab
+            aimVisualsPrefab = aimVisualsPrefab,
+            hideCursorWhenVisible = hideCursorWhenVisible
         };
     }
 }

@@ -23,7 +23,7 @@ public class AimingController {
     }
 
     public void Init(AimingPrototype prototype) {
-        view.SetAimVisuals(prototype.aimVisualsPrefab);
+        view.SetAimVisuals(prototype.aimVisualsPrefab, prototype.hideCursorWhenVisible);
     }
 
     public void Update() {

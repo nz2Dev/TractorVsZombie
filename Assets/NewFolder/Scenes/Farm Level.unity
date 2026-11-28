@@ -13792,6 +13792,7 @@ MonoBehaviour:
     initPlatformSource: {fileID: 269684097}
   aimingSource:
     aimVisualsPrefab: {fileID: 3399779603102182318, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+    hideCursorWhenVisible: 1
   collectingSource:
     config: {fileID: 11400000, guid: 76193696b3051417a884b42c2a210830, type: 2}
   selectingSource:

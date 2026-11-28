@@ -1,8 +1,9 @@
 using UnityEngine;
 
 public class AimingView {
-    
+
     private GameObject aimVisuals;
+    private bool hideCursorWhenAiming;
 
     private readonly CameraManager cameraManager;
 
@@ -10,13 +11,17 @@ public class AimingView {
         this.cameraManager = cameraManager;
     }
 
-    internal void SetAimVisuals(GameObject aimVisualsPrefab) {
+    internal void SetAimVisuals(GameObject aimVisualsPrefab, bool hideCursorWhenAiming) {
+        this.hideCursorWhenAiming = hideCursorWhenAiming;
         aimVisuals = GameObject.Instantiate(aimVisualsPrefab);
         aimVisuals.SetActive(false);
     }
 
-    internal void SetAimVisible(bool visible) {
-        aimVisuals.SetActive(visible);
+    internal void SetAimVisible(bool visibility) {
+        aimVisuals.SetActive(visibility);
+        if (hideCursorWhenAiming) {
+            Cursor.visible = !visibility;
+        }
     }
 
     internal Ray GetCameraRay(Vector2 screenPoint) {
