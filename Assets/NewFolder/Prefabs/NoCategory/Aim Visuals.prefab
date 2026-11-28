@@ -59,7 +59,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -876546973899608171, guid: bf30ba9d318924cc49f15242e13cd1a3, type: 3}
+  - {fileID: 2100000, guid: d59d984a3c2ec479ea08f7cfbd3b4987, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -83,23 +83,23 @@ LineRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Positions:
-  - {x: 0.48, y: 0, z: 0}
-  - {x: 0.44346216, y: 0.18368806, z: 0}
-  - {x: 0.33941123, y: 0.33941123, z: 0}
-  - {x: 0.18368804, y: 0.44346216, z: 0}
-  - {x: -0.000000020981465, y: 0.48, z: 0}
-  - {x: -0.18368809, y: 0.44346216, z: 0}
-  - {x: -0.33941123, y: 0.33941123, z: 0}
-  - {x: -0.44346222, y: 0.18368797, z: 0}
-  - {x: -0.48, y: -0.00000004196293, z: 0}
-  - {x: -0.44346216, y: -0.18368804, z: 0}
-  - {x: -0.3394112, y: -0.3394113, z: 0}
-  - {x: -0.1836879, y: -0.44346225, z: 0}
-  - {x: 0.0000000057239427, y: -0.48, z: 0}
-  - {x: 0.18368812, y: -0.44346213, z: 0}
-  - {x: 0.33941135, y: -0.33941114, z: 0}
-  - {x: 0.4434622, y: -0.18368804, z: 0}
-  - {x: 0.48, y: 0.00000008392586, z: 0}
+  - {x: 0.42, y: 0, z: 0}
+  - {x: 0.38802937, y: 0.16072705, z: 0}
+  - {x: 0.29698482, y: 0.29698482, z: 0}
+  - {x: 0.16072704, y: 0.38802937, z: 0}
+  - {x: -0.000000018358783, y: 0.42, z: 0}
+  - {x: -0.16072707, y: 0.38802937, z: 0}
+  - {x: -0.29698482, y: 0.29698482, z: 0}
+  - {x: -0.38802943, y: 0.16072696, z: 0}
+  - {x: -0.42, y: -0.000000036717566, z: 0}
+  - {x: -0.38802937, y: -0.16072704, z: 0}
+  - {x: -0.2969848, y: -0.29698488, z: 0}
+  - {x: -0.1607269, y: -0.38802946, z: 0}
+  - {x: 0.0000000050084497, y: -0.42, z: 0}
+  - {x: 0.16072711, y: -0.38802937, z: 0}
+  - {x: 0.29698494, y: -0.29698473, z: 0}
+  - {x: 0.3880294, y: -0.16072704, z: 0}
+  - {x: 0.42, y: 0.00000007343513, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.2
@@ -171,7 +171,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NewFolder::CircleLineShape
   lineRenderer: {fileID: 5695402875523226737}
-  radius: 0.48
+  radius: 0.42
   startAngle: 0
   sweepAngle: 360
   segments: 16
@@ -257,7 +257,7 @@ ParticleSystem:
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
   looping: 1
-  prewarm: 0
+  prewarm: 1
   playOnAwake: 1
   useUnscaledTime: 0
   autoRandomSeed: 1
@@ -377,7 +377,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 3
+      scalar: 2.5
       minScalar: 3
       maxCurve:
         serializedVersion: 2
@@ -495,7 +495,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.55
+      scalar: 0.5
       minScalar: 0.55
       maxCurve:
         serializedVersion: 2

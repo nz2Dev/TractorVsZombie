@@ -55,6 +55,9 @@
         },
         {
             "m_Id": "78c94f4dd33d4f41a57b3d919f1a548a"
+        },
+        {
+            "m_Id": "bfabb5d75ada4168847fc6e8958e8fee"
         }
     ],
     "m_GroupDatas": [
@@ -250,6 +253,9 @@
             },
             {
                 "m_Id": "a9ddc3fcb897496c883a32c693544a8f"
+            },
+            {
+                "m_Id": "bfabb5d75ada4168847fc6e8958e8fee"
             }
         ]
     },
@@ -1331,6 +1337,40 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.BlockNode",
+    "m_ObjectId": "bfabb5d75ada4168847fc6e8958e8fee",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "SurfaceDescription.AlphaClipThreshold",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 0.0,
+            "height": 0.0
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "f142f464c1914ba5bd5e75b66c6b9ef8"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_SerializedDescriptor": "SurfaceDescription.AlphaClipThreshold"
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DivideNode",
     "m_ObjectId": "c3600c37c0354501b16fa1c046346c81",
     "m_Group": {
@@ -1404,13 +1444,13 @@
     "m_ActiveSubTarget": {
         "m_Id": "0055d654e3bf42ca827e36a735335eaf"
     },
-    "m_AllowMaterialOverride": false,
+    "m_AllowMaterialOverride": true,
     "m_SurfaceType": 1,
     "m_ZWriteControl": 0,
     "m_ZTestMode": 8,
     "m_AlphaMode": 0,
     "m_RenderFace": 2,
-    "m_AlphaClip": false,
+    "m_AlphaClip": true,
     "m_CustomEditorGUI": ""
 }
 
@@ -1565,7 +1605,7 @@
     "m_Title": "spacing",
     "m_Position": {
         "x": -627.5,
-        "y": 187.49996948242188
+        "y": 187.5
     }
 }
 
@@ -1581,6 +1621,22 @@
     "m_StageCapability": 2,
     "m_Value": 1.0,
     "m_DefaultValue": 1.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "f142f464c1914ba5bd5e75b66c6b9ef8",
+    "m_Id": 0,
+    "m_DisplayName": "Alpha Clip Threshold",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "AlphaClipThreshold",
+    "m_StageCapability": 2,
+    "m_Value": 0.5,
+    "m_DefaultValue": 0.5,
     "m_Labels": [],
     "m_LiteralMode": false
 }
