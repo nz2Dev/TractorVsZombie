@@ -26041,8 +26041,8 @@ MonoBehaviour:
     m_NumAlphaKeys: 2
   activeRingGradient:
     serializedVersion: 2
-    key0: {r: 1, g: 1, b: 1, a: 1}
-    key1: {r: 1, g: 1, b: 1, a: 1}
+    key0: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    key1: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     key2: {r: 0, g: 0, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
@@ -26071,7 +26071,7 @@ MonoBehaviour:
     m_NumAlphaKeys: 2
   bulletRenderer: {fileID: 453714116}
   defaultBulletTint: {r: 1, g: 1, b: 1, a: 1}
-  activeBulletTint: {r: 1, g: 1, b: 1, a: 1}
+  activeBulletTint: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!43 &996995011
 Mesh:
   m_ObjectHideFlags: 0
@@ -48711,8 +48711,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 1, g: 1, b: 1, a: 1}
-      key1: {r: 0, g: 0, b: 0, a: 1}
+      key0: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+      key1: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -52601,7 +52601,7 @@ PrefabInstance:
       objectReference: {fileID: 1106500881}
     - target: {fileID: 3715936134110833867, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 5156
+      value: 5159
       objectReference: {fileID: 0}
     - target: {fileID: 3902048635732431051, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_Name
@@ -52617,7 +52617,7 @@ PrefabInstance:
       objectReference: {fileID: 717761981}
     - target: {fileID: 3995790071150967799, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 5156
+      value: 5159
       objectReference: {fileID: 0}
     - target: {fileID: 4231372914453914694, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_LocalPosition.z
@@ -52629,7 +52629,7 @@ PrefabInstance:
       objectReference: {fileID: 1292005269}
     - target: {fileID: 4403027929564642176, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 5156
+      value: 5159
       objectReference: {fileID: 0}
     - target: {fileID: 4467582496806803670, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_LocalPosition.z
@@ -52669,7 +52669,7 @@ PrefabInstance:
       objectReference: {fileID: 1266933477}
     - target: {fileID: 4599031156055082105, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 5156
+      value: 5159
       objectReference: {fileID: 0}
     - target: {fileID: 5377620666268941220, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_fontSizeBase
@@ -52709,7 +52709,7 @@ PrefabInstance:
       objectReference: {fileID: 1961398710}
     - target: {fileID: 8700669035646066024, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_VersionIndex
-      value: 1054
+      value: 1057
       objectReference: {fileID: 0}
     - target: {fileID: 8749679749334469805, guid: e3a0c6097a24949a7829d478c8875736, type: 3}
       propertyPath: m_LocalPosition.z

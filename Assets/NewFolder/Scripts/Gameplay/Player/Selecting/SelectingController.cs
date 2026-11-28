@@ -150,14 +150,22 @@ public class SelectingController {
         foreach (var option in model.Options) {
             if (option.entityType == SelectionEntityType.Platform) {
                 if (IsSelected(option)) {
-                    platformUI.ShowSelectedOutline(option.entityId);
+                    if (model.SelectionActivated) {
+                        platformUI.ShowActiveOutline(option.entityId);
+                    } else {
+                        platformUI.ShowSelectedOutline(option.entityId);
+                    }
                 } else {
                     platformUI.ShowNoOutline(option.entityId);
                     var optionCategory = GetOptionCategory(option);
                 }
             } else {
                 if (IsSelected(option)) {
-                    truckUI.ShowSelectedOutline();
+                    if (model.SelectionActivated) {
+                        truckUI.ShowActiveOutline();
+                    } else {
+                        truckUI.ShowSelectedOutline();
+                    }
                 } else {
                     truckUI.ShowNoOutline();
                 }
