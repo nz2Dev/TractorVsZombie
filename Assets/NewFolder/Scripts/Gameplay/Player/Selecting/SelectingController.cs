@@ -120,14 +120,19 @@ public class SelectingController {
 
         if (ReadSelectionIndexPressed(out var pressedIndex)) {
             selectionChanged = true;
-            if (pressedIndex >= model.Categories.Count)
-                return;
-
-            var pressedCategory = model.Categories[pressedIndex];
-            if (!model.SelectedCategories.Remove(pressedCategory)) {
-                model.SelectedCategories.Add(pressedCategory);
-                model.SelectedCategoryState = pressedIndex;
+            if (pressedIndex < model.Categories.Count) {
+                var pressedCategory = model.Categories[pressedIndex];
+                if (!model.SelectedCategories.Remove(pressedCategory)) {
+                    model.SelectedCategories.Add(pressedCategory);
+                    model.SelectedCategoryState = pressedIndex;
+                }
             }
+        }
+
+        if (ReadSelectAllPressed()) {
+            selectionChanged = true;
+            model.SelectedCategories.Clear();
+            model.SelectedCategories.AddRange(model.Categories);
         }
 
         var previousActivation = model.SelectionActivated;
@@ -257,6 +262,10 @@ public class SelectingController {
 
     private bool ReadActivationKey() {
         return Input.GetKey(KeyCode.Mouse1);
+    }
+
+    private bool ReadSelectAllPressed() {
+        return Input.GetMouseButtonDown(2);
     }
 
 }
