@@ -153,6 +153,50 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: mouse-scroll
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 3
+      pivot: {x: 0, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2175f44bcf74e63b37cba20f786a7a1
+      internalID: 6487232019462853121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouse-wheel-click
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 3
+      pivot: {x: 0, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d8a8b90f284e2d9bd2d8eb8e94fbc2
+      internalID: 6487232019462853122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -169,6 +213,8 @@ TextureImporter:
     nameFileIdTable:
       mouse-left-click: -649351460855824653
       mouse-right-click: 7573548257951030317
+      mouse-scroll: 6487232019462853121
+      mouse-wheel-click: 6487232019462853122
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
