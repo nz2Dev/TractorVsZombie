@@ -12,6 +12,7 @@ public class HintsController {
     private float manualControlDuration;
     private float fireInputDuration;
     private bool fireHintDisplayed;
+    private bool fireHintShown;
     private bool selectionHintDisplayed;
     private bool selectionHintShown;
     private int selectedCategoryChanges;
@@ -21,20 +22,28 @@ public class HintsController {
         this.view = view;
         this.aimingController = aimingController;
         this.selectingController = selectingController;
-        StartFireHint();
+        view.SetFireHintDisplayed(false);
+        view.SetSelectionHintDisplayed(false);
     }
 
     public void Update() {
+        TryShowFireHint();
         TryHideFireHint();
         TryShowSelectionHint();
         TryHideSelectionHint();
     }
 
-    private void StartFireHint() {
-        manualControlDuration = 0f;
-        fireInputDuration = 0f;
-        fireHintDisplayed = true;
-        view.SetFireHintDisplayed(true);
+    private void TryShowFireHint() {
+        if (fireHintShown)
+            return;
+        
+        if (selectingController.SelectionCategoryCount > 0) {
+            fireHintShown = true;
+            fireHintDisplayed = true;
+            view.SetFireHintDisplayed(true);
+            manualControlDuration = 0f;
+            fireInputDuration = 0f;
+        }
     }
 
     private void TryHideFireHint() {
@@ -53,28 +62,31 @@ public class HintsController {
     }
 
     private void TryShowSelectionHint() {
-        if (selectionHintShown || selectingController.SelectionCategoryCount <= 1)
+        if (selectionHintShown)
             return;
 
-        selectionHintDisplayed = true;
-        selectionHintShown = true;
-        trackedSelectedCategories.Clear();
-        trackedSelectedCategories.UnionWith(selectingController.SelectedCategories);
-        view.SetSelectionHintDisplayed(true);
+        if (selectingController.SelectionCategoryCount > 1) {
+            selectionHintShown = true;
+            selectionHintDisplayed = true;
+            view.SetSelectionHintDisplayed(true);
+            trackedSelectedCategories.Clear();
+            trackedSelectedCategories.UnionWith(selectingController.SelectedCategories);
+        }
     }
 
     private void TryHideSelectionHint() {
-        if (!selectionHintDisplayed ||
-            trackedSelectedCategories.SetEquals(selectingController.SelectedCategories))
+        if (!selectionHintDisplayed)
             return;
 
-        trackedSelectedCategories.Clear();
-        trackedSelectedCategories.UnionWith(selectingController.SelectedCategories);
-        selectedCategoryChanges++;
+        if (!trackedSelectedCategories.SetEquals(selectingController.SelectedCategories)) {
+            trackedSelectedCategories.Clear();
+            trackedSelectedCategories.UnionWith(selectingController.SelectedCategories);
+            selectedCategoryChanges++;
 
-        if (selectedCategoryChanges >= 4) {
-            selectionHintDisplayed = false;
-            view.SetSelectionHintDisplayed(false);
+            if (selectedCategoryChanges >= 4) {
+                selectionHintDisplayed = false;
+                view.SetSelectionHintDisplayed(false);
+            }
         }
     }
 

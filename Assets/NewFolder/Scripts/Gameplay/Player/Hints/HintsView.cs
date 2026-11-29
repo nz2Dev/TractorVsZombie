@@ -9,8 +9,6 @@ public class HintsView {
         var root = uiDocument.rootVisualElement;
         fireHint = root.Q<VisualElement>("mouse-control-instructions");
         selectionHint = root.Q<VisualElement>("weapon-selection-instructions");
-        SetFireHintDisplayed(false);
-        SetSelectionHintDisplayed(false);
     }
 
     public void SetFireHintDisplayed(bool displayed) {
