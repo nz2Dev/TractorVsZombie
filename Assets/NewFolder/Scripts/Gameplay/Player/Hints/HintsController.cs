@@ -83,7 +83,7 @@ public class HintsController {
             trackedSelectedCategories.UnionWith(selectingController.SelectedCategories);
             selectedCategoryChanges++;
 
-            if (selectedCategoryChanges >= 4) {
+            if (selectedCategoryChanges >= 2) {
                 selectionHintDisplayed = false;
                 view.SetSelectionHintDisplayed(false);
             }
