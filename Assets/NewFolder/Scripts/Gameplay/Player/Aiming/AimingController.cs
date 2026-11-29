@@ -33,41 +33,18 @@ public class AimingController {
     public void Update() {
         ComputeAimInput();
         UpdateAimVisibility();
+        UpdateReloadFeedback();
         ComputeFireInput();
         OperateWeapons();
     }
 
     private void UpdateAimVisibility() {
         view.SetAimVisible(model.ManuallyControlledWeapons.Count > 0);
-        UpdateReloadFeedback();
     }
 
     private void UpdateReloadFeedback() {
-        var grouped = new List<ReloadWidgetState>();
-        var categoriesWithReadyWeapons = new List<WeaponCategory>();
-        foreach (var weaponId in model.ManuallyControlledWeapons) {
-            var state = weaponController.ReadWeaponState(weaponId);
-            if (state.category == null)
-                continue;
-
-            if (state.cooldownDuration <= 0f || state.cooldownRemaining <= 0f) {
-                if (!categoriesWithReadyWeapons.Any(item => item.Equals(state.category)))
-                    categoriesWithReadyWeapons.Add(state.category);
-                continue;
-            }
-
-            var categoryIndex = grouped.FindIndex(item => item.category.Equals(state.category));
-            var progress = state.cooldownRemaining / state.cooldownDuration;
-            if (categoryIndex < 0) {
-                grouped.Add(new ReloadWidgetState(state.category, progress, state.cooldownDuration, state.cooldownRemaining));
-            } else if (state.cooldownRemaining < grouped[categoryIndex].cooldownRemaining) {
-                grouped[categoryIndex] = new ReloadWidgetState(state.category, progress, state.cooldownDuration, state.cooldownRemaining);
-            }
-        }
-
-        grouped.RemoveAll(item => categoriesWithReadyWeapons.Any(category => category.Equals(item.category)));
-        grouped.Sort((left, right) => left.cooldownRemaining.CompareTo(right.cooldownRemaining));
-        view.UpdateReloadDisplay(grouped, model.AimInput.position);
+        var shortestCooldownWeapons = GetShortestColdownWeaponsInCategories();
+        view.ShowWeaponReloads(shortestCooldownWeapons, model.AimInput.position);
     }
 
     public void SetAutoControlled(IEnumerable<int> weaponIds) {
@@ -80,20 +57,35 @@ public class AimingController {
         model.ManuallyControlledWeapons.AddRange(weaponIds);
     }
 
-    private void ComputeAimInput() {
-        var mousePosition = Input.mousePosition;
-        var mouseRay = view.GetCameraRay(mousePosition);
-        var mouseHitPoint = collisionService.GetGroundHitPosition(mouseRay);
-        model.AimInput = new TopDownAimInput {
-            position = mouseHitPoint,
-            // direction = (mouseHitPoint - assemblingController.HeadPosition).normalized,
-            height = 1
-        };
-        view.UpdateAim(model.AimInput.position);
-    }
+    private List<WeaponState> GetShortestColdownWeaponsInCategories() {
+        var shortestCooldownWeaponsPerCategory = new List<WeaponState>();
+        
+        foreach (var weaponId in model.ManuallyControlledWeapons) {
+            var candidateWeaponState = weaponController.ReadWeaponState(weaponId);
+            if (candidateWeaponState.category == null)
+                continue;
 
-    private void ComputeFireInput() {
-        model.FireInput = Input.GetMouseButton(0);
+            if (candidateWeaponState.cooldownDuration <= 0f || candidateWeaponState.cooldownRemaining <= 0f)
+                continue;
+
+            var shortestInCategoryIndex = shortestCooldownWeaponsPerCategory
+                .FindIndex(shortestInCategory => shortestInCategory.category.Equals(
+                    candidateWeaponState.category));
+
+            if (shortestInCategoryIndex < 0) {
+                shortestCooldownWeaponsPerCategory.Add(candidateWeaponState);
+                continue;
+            } 
+
+            var shortestInCategoryState = shortestCooldownWeaponsPerCategory[shortestInCategoryIndex];
+            if (candidateWeaponState.cooldownRemaining < shortestInCategoryState.cooldownRemaining) {
+                shortestCooldownWeaponsPerCategory[shortestInCategoryIndex] = candidateWeaponState;
+            }
+        }
+
+        shortestCooldownWeaponsPerCategory.Sort((left, right) => 
+            left.cooldownRemaining.CompareTo(right.cooldownRemaining));
+        return shortestCooldownWeaponsPerCategory;
     }
 
     private void OperateWeapons() {
@@ -126,6 +118,22 @@ public class AimingController {
             weaponController.AimWeapon(weaponId, nearestPosition + 0.5f * Vector3.up);
             weaponController.Fire(weaponId);
         }
+    }
+
+    private void ComputeAimInput() {
+        var mousePosition = Input.mousePosition;
+        var mouseRay = view.GetCameraRay(mousePosition);
+        var mouseHitPoint = collisionService.GetGroundHitPosition(mouseRay);
+        model.AimInput = new TopDownAimInput {
+            position = mouseHitPoint,
+            // direction = (mouseHitPoint - assemblingController.HeadPosition).normalized,
+            height = 1
+        };
+        view.UpdateAim(model.AimInput.position);
+    }
+
+    private void ComputeFireInput() {
+        model.FireInput = Input.GetMouseButton(0);
     }
 
 }

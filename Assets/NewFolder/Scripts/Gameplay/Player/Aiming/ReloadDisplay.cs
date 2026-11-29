@@ -2,6 +2,16 @@ using System.Collections.Generic;
 
 using UnityEngine;
 
+public struct ReloadWidgetState {
+    public readonly Sprite icon;
+    public readonly float progress;
+
+    public ReloadWidgetState(Sprite icon, float progress) {
+        this.icon = icon;
+        this.progress = progress;
+    }
+}
+
 public class ReloadDisplay : MonoBehaviour {
 
     [SerializeField] private ReloadWidgetItem itemTemplate;
@@ -25,7 +35,7 @@ public class ReloadDisplay : MonoBehaviour {
         for (var i = 0; i < states.Count; i++) {
             var state = states[i];
             var entry = entries[i];
-            entry.SetState(state.category.bulletImage, state.progress);
+            entry.SetState(state.icon, state.progress);
             entry.gameObject.SetActive(true);
         }
 

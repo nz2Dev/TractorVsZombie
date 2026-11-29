@@ -1,19 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public struct ReloadWidgetState {
-    public readonly WeaponCategory category;
-    public readonly float progress;
-    public readonly float cooldownDuration;
-    public readonly float cooldownRemaining;
 
-    public ReloadWidgetState(WeaponCategory category, float progress, float cooldownDuration, float cooldownRemaining) {
-        this.category = category;
-        this.progress = progress;
-        this.cooldownDuration = cooldownDuration;
-        this.cooldownRemaining = cooldownRemaining;
-    }
-}
 
 public class AimingView {
 
@@ -52,9 +40,15 @@ public class AimingView {
         reloadDisplay = GameObject.Instantiate(prefab);
     }
 
-    internal void UpdateReloadDisplay(IReadOnlyList<ReloadWidgetState> states, Vector3 aimPoint) {
+    internal void ShowWeaponReloads(List<WeaponState> weaponStates, Vector3 aimPoint) {
+        var widgetStates = new List<ReloadWidgetState>(weaponStates.Count);
+        foreach (var weaponState in weaponStates) {
+            var progress = weaponState.cooldownRemaining / weaponState.cooldownDuration;
+            widgetStates.Add(new ReloadWidgetState(weaponState.category.bulletImage, progress));
+        }
+
         reloadDisplay.transform.position = aimPoint;
-        reloadDisplay.SetStates(states);
+        reloadDisplay.SetStates(widgetStates);
     }
 
 }
