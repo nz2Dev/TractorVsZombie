@@ -19,8 +19,7 @@ public class AimingView {
 
     private GameObject aimVisuals;
     private bool hideCursorWhenAiming;
-    private ReloadWidget reloadWidget;
-    private ReloadWidget reloadWidgetPrefab;
+    private ReloadDisplay reloadDisplay;
 
     private readonly CameraManager cameraManager;
 
@@ -49,19 +48,13 @@ public class AimingView {
         aimVisuals.transform.position = aimPoint;
     }
 
-    internal void SetReloadWidgetPrefab(ReloadWidget prefab) {
-        reloadWidgetPrefab = prefab;
+    internal void SetReloadDisplayPrefab(ReloadDisplay prefab) {
+        reloadDisplay = GameObject.Instantiate(prefab);
     }
 
-    internal void UpdateReloadWidgets(IReadOnlyList<ReloadWidgetState> states, Vector3 aimPoint) {
-        if (reloadWidgetPrefab == null)
-            return;
-
-        if (reloadWidget == null)
-            reloadWidget = GameObject.Instantiate(reloadWidgetPrefab);
-
-        reloadWidget.transform.position = aimPoint + Vector3.up * 0.05f;
-        reloadWidget.SetStates(states);
+    internal void UpdateReloadDisplay(IReadOnlyList<ReloadWidgetState> states, Vector3 aimPoint) {
+        reloadDisplay.transform.position = aimPoint;
+        reloadDisplay.SetStates(states);
     }
 
 }

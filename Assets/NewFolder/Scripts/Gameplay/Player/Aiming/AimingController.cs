@@ -27,7 +27,7 @@ public class AimingController {
 
     public void Init(AimingPrototype prototype) {
         view.SetAimVisuals(prototype.aimVisualsPrefab, prototype.hideCursorWhenVisible);
-        view.SetReloadWidgetPrefab(prototype.reloadWidgetPrefab);
+        view.SetReloadDisplayPrefab(prototype.reloadDisplayPrefab);
     }
 
     public void Update() {
@@ -67,7 +67,7 @@ public class AimingController {
 
         grouped.RemoveAll(item => categoriesWithReadyWeapons.Any(category => category.Equals(item.category)));
         grouped.Sort((left, right) => left.cooldownRemaining.CompareTo(right.cooldownRemaining));
-        view.UpdateReloadWidgets(grouped, model.AimInput.position);
+        view.UpdateReloadDisplay(grouped, model.AimInput.position);
     }
 
     public void SetAutoControlled(IEnumerable<int> weaponIds) {

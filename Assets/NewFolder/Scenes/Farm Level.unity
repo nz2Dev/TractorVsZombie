@@ -13792,7 +13792,7 @@ MonoBehaviour:
     initPlatformSource: {fileID: 269684097}
   aimingSource:
     aimVisualsPrefab: {fileID: 3399779603102182318, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
-    reloadWidgetPrefab: {fileID: 1003, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
+    reloadDisplayPrefab: {fileID: 1003, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
     hideCursorWhenVisible: 1
   collectingSource:
     config: {fileID: 11400000, guid: 76193696b3051417a884b42c2a210830, type: 2}
@@ -13813,7 +13813,7 @@ Transform:
   m_GameObject: {fileID: 538936284}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -9.01, y: 0, z: 6.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -18809,7 +18809,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1000, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
       propertyPath: m_Name
-      value: Weapon Reload Widget
+      value: Weapon Reload Display
       objectReference: {fileID: 0}
     - target: {fileID: 1000, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
       propertyPath: m_IsActive
@@ -18879,33 +18879,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
-    - target: {fileID: 1003, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
-      propertyPath: m_Enabled
+    - target: {fileID: 2770302578734980214, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1003, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
-      propertyPath: previewProgress.Array.size
-      value: 3
+    - target: {fileID: 2770302578734980214, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1003, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
-      propertyPath: 'previewProgress.Array.data[0]'
-      value: 1.08
+    - target: {fileID: 2770302578734980214, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 218
       objectReference: {fileID: 0}
-    - target: {fileID: 1003, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
-      propertyPath: 'previewProgress.Array.data[1]'
-      value: 0.38
+    - target: {fileID: 2770302578734980214, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -64
       objectReference: {fileID: 0}
-    - target: {fileID: 1003, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
-      propertyPath: 'previewProgress.Array.data[2]'
-      value: 0.38
+    - target: {fileID: 6391661647138247906, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391661647138247906, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391661647138247906, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391661647138247906, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -64
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
---- !u!224 &759353123 stripped
-RectTransform:
+--- !u!4 &759353123 stripped
+Transform:
   m_CorrespondingSourceObject: {fileID: 1001, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
   m_PrefabInstance: {fileID: 759353122}
   m_PrefabAsset: {fileID: 0}

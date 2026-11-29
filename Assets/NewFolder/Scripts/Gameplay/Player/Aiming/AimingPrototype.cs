@@ -2,6 +2,6 @@ using UnityEngine;
 
 public struct AimingPrototype {
     public GameObject aimVisualsPrefab;
-    public ReloadWidget reloadWidgetPrefab;
+    public ReloadDisplay reloadDisplayPrefab;
     public bool hideCursorWhenVisible;
 }
