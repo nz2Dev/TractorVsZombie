@@ -5,50 +5,40 @@ using System.Collections.Generic;
 
 public class AimingView {
 
-    private GameObject aimVisuals;
-    private bool hideCursorWhenAiming;
-    private ReloadDisplay reloadDisplay;
-
     private readonly CameraManager cameraManager;
+    private bool hideCursorWhenAiming;
+    private AimingDisplay display;
 
     public AimingView(CameraManager cameraManager) {
         this.cameraManager = cameraManager;
     }
 
-    internal void SetAimVisuals(GameObject aimVisualsPrefab, bool hideCursorWhenAiming) {
+    public void SetDisplayPrefab(AimingDisplay prefab, bool hideCursorWhenAiming) {
         this.hideCursorWhenAiming = hideCursorWhenAiming;
-        aimVisuals = GameObject.Instantiate(aimVisualsPrefab);
-        aimVisuals.SetActive(false);
+        display = GameObject.Instantiate(prefab);
     }
 
-    internal void SetAimVisible(bool visibility) {
-        aimVisuals.SetActive(visibility);
-        if (hideCursorWhenAiming) {
-            Cursor.visible = !visibility;
-        }
+    public void ShowAiming(bool show) {
+        display.gameObject.SetActive(show);
+        if (hideCursorWhenAiming)
+            Cursor.visible = !show;
     }
 
-    internal Ray GetCameraRay(Vector2 screenPoint) {
-        return cameraManager.GetActiveCamera().ScreenPointToRay(screenPoint);
+    public void UpdateAimPoint(Vector3 aimPoint) {
+        display.transform.position = aimPoint;
     }
 
-    internal void UpdateAim(Vector3 aimPoint) {
-        aimVisuals.transform.position = aimPoint;
-    }
-
-    internal void SetReloadDisplayPrefab(ReloadDisplay prefab) {
-        reloadDisplay = GameObject.Instantiate(prefab);
-    }
-
-    internal void ShowWeaponReloads(List<WeaponState> weaponStates, Vector3 aimPoint) {
+    public void ShowWeaponReloads(List<WeaponState> weaponStates) {
         var widgetStates = new List<ReloadWidgetState>(weaponStates.Count);
         foreach (var weaponState in weaponStates) {
             var progress = weaponState.cooldownRemaining / weaponState.cooldownDuration;
             widgetStates.Add(new ReloadWidgetState(weaponState.category.bulletImage, progress));
         }
+        display.SetReloadStates(widgetStates);
+    }
 
-        reloadDisplay.transform.position = aimPoint;
-        reloadDisplay.SetStates(widgetStates);
+    public Ray GetCameraRay(Vector2 screenPoint) {
+        return cameraManager.GetActiveCamera().ScreenPointToRay(screenPoint);
     }
 
 }

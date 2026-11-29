@@ -26,8 +26,7 @@ public class AimingController {
     }
 
     public void Init(AimingPrototype prototype) {
-        view.SetAimVisuals(prototype.aimVisualsPrefab, prototype.hideCursorWhenVisible);
-        view.SetReloadDisplayPrefab(prototype.reloadDisplayPrefab);
+        view.SetDisplayPrefab(prototype.displayPrefab, prototype.hideCursorWhenVisible);
     }
 
     public void Update() {
@@ -39,12 +38,12 @@ public class AimingController {
     }
 
     private void UpdateAimVisibility() {
-        view.SetAimVisible(model.ManuallyControlledWeapons.Count > 0);
+        view.ShowAiming(model.ManuallyControlledWeapons.Count > 0);
     }
 
     private void UpdateReloadFeedback() {
         var shortestCooldownWeapons = GetShortestColdownWeaponsInCategories();
-        view.ShowWeaponReloads(shortestCooldownWeapons, model.AimInput.position);
+        view.ShowWeaponReloads(shortestCooldownWeapons);
     }
 
     public void SetAutoControlled(IEnumerable<int> weaponIds) {
@@ -124,12 +123,12 @@ public class AimingController {
         var mousePosition = Input.mousePosition;
         var mouseRay = view.GetCameraRay(mousePosition);
         var mouseHitPoint = collisionService.GetGroundHitPosition(mouseRay);
+        view.UpdateAimPoint(mouseHitPoint);
         model.AimInput = new TopDownAimInput {
             position = mouseHitPoint,
             // direction = (mouseHitPoint - assemblingController.HeadPosition).normalized,
             height = 1
         };
-        view.UpdateAim(model.AimInput.position);
     }
 
     private void ComputeFireInput() {

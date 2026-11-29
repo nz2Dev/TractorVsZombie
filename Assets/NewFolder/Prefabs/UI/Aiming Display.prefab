@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1001}
   - component: {fileID: 1003}
   m_Layer: 0
-  m_Name: Weapon Reload Display
+  m_Name: Aiming Display
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30,6 +30,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8655632936439473398}
   - {fileID: 1195461976687645705}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -44,7 +45,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e19a6e7d92f4b0da7903f8c90c63f83, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: NewFolder::ReloadDisplay
+  m_EditorClassIdentifier: NewFolder::AimingDisplay
+  aimVisuals: {fileID: 3111456116541381041}
   itemTemplate: {fileID: 4003}
   layoutContainer: {fileID: 7001}
 --- !u!1 &4000
@@ -83,7 +85,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 128, y: 128}
+  m_SizeDelta: {x: 93.035, y: 93.03}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &4003
 MonoBehaviour:
@@ -209,7 +211,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 84, y: 84}
+  m_SizeDelta: {x: 71.33, y: 71.33}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6002
 CanvasRenderer:
@@ -260,7 +262,7 @@ GameObject:
   - component: {fileID: 7001}
   - component: {fileID: 7002}
   m_Layer: 0
-  m_Name: Layout Container
+  m_Name: Reloads Layout Container
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -372,3 +374,74 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1001 &288350579756659231
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1001}
+    m_Modifications:
+    - target: {fileID: 3399779603102182318, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+      propertyPath: m_Name
+      value: Aim Visuals
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399779603102182318, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8943745445617276649, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8943745445617276649, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8943745445617276649, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8943745445617276649, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8943745445617276649, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8943745445617276649, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8943745445617276649, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8943745445617276649, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8943745445617276649, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8943745445617276649, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+--- !u!1 &3111456116541381041 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3399779603102182318, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+  m_PrefabInstance: {fileID: 288350579756659231}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8655632936439473398 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8943745445617276649, guid: db77fb008dad74d3ca69afe4d43638bd, type: 3}
+  m_PrefabInstance: {fileID: 288350579756659231}
+  m_PrefabAsset: {fileID: 0}

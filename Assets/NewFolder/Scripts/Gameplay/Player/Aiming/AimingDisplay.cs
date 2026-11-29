@@ -12,21 +12,18 @@ public struct ReloadWidgetState {
     }
 }
 
-public class ReloadDisplay : MonoBehaviour {
+public class AimingDisplay : MonoBehaviour {
 
+    [SerializeField] private GameObject aimVisuals;
     [SerializeField] private ReloadWidgetItem itemTemplate;
     [SerializeField] private Transform layoutContainer;
 
     private readonly List<ReloadWidgetItem> entries = new();
 
-    public void SetStates(IReadOnlyList<ReloadWidgetState> states) {
-        if (itemTemplate == null || layoutContainer == null) {
-            gameObject.SetActive(false);
-            return;
-        }
-
-        while (entries.Count < states.Count)
+    public void SetReloadStates(IReadOnlyList<ReloadWidgetState> states) {
+        while (entries.Count < states.Count) {
             entries.Add(CreateEntry());
+        }
         while (entries.Count > states.Count) {
             Destroy(entries[entries.Count - 1].gameObject);
             entries.RemoveAt(entries.Count - 1);
@@ -38,8 +35,6 @@ public class ReloadDisplay : MonoBehaviour {
             entry.SetState(state.icon, state.progress);
             entry.gameObject.SetActive(true);
         }
-
-        gameObject.SetActive(states.Count > 0);
     }
 
     private ReloadWidgetItem CreateEntry() {
