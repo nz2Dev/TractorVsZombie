@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 19000, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: UITKTextSettings
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.TextCore.Text.TextSettings
+  m_Script: {fileID: 19103, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: UITK Text Settings
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.PanelTextSettings
   m_Version: 
   m_DefaultFontAsset: {fileID: 0}
   m_DefaultFontAssetPath: Fonts & Materials/
@@ -25,11 +25,11 @@ MonoBehaviour:
   m_DefaultSpriteAssetPath: Sprite Assets/
   m_FallbackSpriteAssets: []
   m_MissingSpriteCharacterUnicode: 0
-  m_DefaultStyleSheet: {fileID: 0}
+  m_DefaultStyleSheet: {fileID: 11400000, guid: bde093264c28e4245a1f7aceb93595a1, type: 2}
   m_DefaultColorGradientPresetsPath: Text Color Gradients/
   m_UnicodeLineBreakingRules:
     m_UnicodeLineBreakingRules: {fileID: 0}
-    m_LeadingCharacters: {fileID: 0}
-    m_FollowingCharacters: {fileID: 0}
+    m_LeadingCharacters: {fileID: 4900000, guid: d82c1b31c7e74239bff1220585707d2b, type: 3}
+    m_FollowingCharacters: {fileID: 4900000, guid: fade42e8bc714b018fac513c043d323b, type: 3}
     m_UseModernHangulLineBreakingRules: 0
   m_DisplayWarnings: 0

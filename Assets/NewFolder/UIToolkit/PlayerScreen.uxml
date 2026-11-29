@@ -10,10 +10,10 @@
             <ui:Label text="Game Over" style="-unity-text-align: upper-center; font-size: 76px; color: rgb(255, 255, 255); -unity-font-style: bold;"/>
         </ui:VisualElement>
         <ui:VisualElement name="mouse-control-instructions" style="flex-direction: row; flex-wrap: wrap; align-items: center; position: absolute; top: 0; right: 0; margin-top: 57px; margin-right: 57px; margin-bottom: 57px; margin-left: 57px;">
-            <ui:Label enable-rich-text="true" text="Press RMB &lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-right-click&quot;&gt; to take manual controll of selected weaapons. Press LMB &lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-left-click&quot;&gt; to fire." class="hint-label" style="-unity-font-style: normal; max-width: 495px; white-space: normal; font-size: 30px;"/>
+            <ui:Label enable-rich-text="true" text="Press RMB &lt;size=200%&gt;&lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-right-click&quot;&gt;&lt;/size&gt; to take manual controll of selected weaapons. Press LMB &lt;size=200%&gt;&lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-left-click&quot;&gt;&lt;/size&gt; to fire." class="hint-label" style="-unity-font-style: normal; max-width: 495px; white-space: normal; height: 161px; width: 479px;"/>
         </ui:VisualElement>
-        <ui:VisualElement name="weapon-selection-instructions" style="flex-direction: row; flex-wrap: wrap; align-items: center; position: absolute; top: 0; right: 0; margin-top: 230px; margin-right: 57px; margin-bottom: 57px; margin-left: 57px;">
-            <ui:Label enable-rich-text="true" text="Use scroll wheel &lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-scroll&quot;&gt; to switch selected weapon type. Press mouse wheel &lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-wheel-click&quot;&gt; to select all." class="hint-label" style="-unity-font-style: normal; max-width: 495px; white-space: normal; font-size: 30px;"/>
+        <ui:VisualElement name="weapon-selection-instructions" style="flex-direction: row; flex-wrap: wrap; align-items: center; position: absolute; top: 0; right: 0; margin-top: 392px; margin-right: 57px; margin-bottom: 57px; margin-left: 57px;">
+            <ui:Label enable-rich-text="true" text="Use scroll wheel &lt;size=200%&gt;&lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-scroll&quot;&gt;&lt;/size&gt; to switch selected weapon type. Press mouse wheel &lt;size=200%&gt;&lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-wheel-click&quot;&gt;&lt;/size&gt; to select all." class="hint-label" style="-unity-font-style: normal; max-width: 495px; white-space: normal;"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
