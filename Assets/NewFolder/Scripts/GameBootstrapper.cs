@@ -241,7 +241,7 @@ public class GameBootstrapper : MonoBehaviour {
             aimingController,
             new CollectingController(rewardController, assemblingController, loaderController),
             new CameraController(new CameraView(cameraManager), assemblingController),
-            new HintsController(new HintsView(uiDocument), aimingController)
+            new HintsController(new HintsView(uiDocument), aimingController, selectingController)
         );
 
         rewardSpawnController = new RewardSpawnController(rewardController, playerController);

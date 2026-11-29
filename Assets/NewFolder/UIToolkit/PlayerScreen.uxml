@@ -15,7 +15,7 @@
             <ui:Label enable-rich-text="true" text="Press RMB &lt;size=200%&gt;&lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-right-click&quot;&gt;&lt;/size&gt; to take manual controll of selected weaapons. &#10;Hold LMB &lt;size=200%&gt;&lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-left-click&quot;&gt;&lt;/size&gt; to fire." class="hint-label"/>
         </ui:VisualElement>
         <ui:VisualElement name="weapon-selection-instructions">
-            <ui:Label enable-rich-text="true" text="Use scroll wheel &lt;size=200%&gt;&lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-scroll&quot;&gt;&lt;/size&gt; to switch selected weapon type. Press mouse wheel &lt;size=200%&gt;&lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-wheel-click&quot;&gt;&lt;/size&gt; to select all." class="hint-label"/>
+            <ui:Label enable-rich-text="true" text="Use scroll wheel &lt;size=200%&gt;&lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-scroll&quot;&gt;&lt;/size&gt; to switch selected weapon type. &#10;Press mouse wheel &lt;size=200%&gt;&lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-wheel-click&quot;&gt;&lt;/size&gt; to select all." class="hint-label"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

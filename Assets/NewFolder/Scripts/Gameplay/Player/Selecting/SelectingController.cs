@@ -34,6 +34,8 @@ public class SelectingController {
 
     public IReadOnlyList<SelectionOption> Options => model.Options;
     public IReadOnlyList<SelectionOption> SelectedOptions => model.SelectedOptions;
+    public int SelectionCategoryCount => model.Categories.Count;
+    public IReadOnlyList<WeaponCategory> SelectedCategories => model.SelectedCategories;
     public bool HasSelection => model.SelectedOptions.Count > 0;
 
     public void Init(SelectionPrototype prototype) {
