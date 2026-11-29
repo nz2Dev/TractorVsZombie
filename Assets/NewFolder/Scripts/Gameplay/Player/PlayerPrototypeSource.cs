@@ -18,6 +18,10 @@ public class PlayerPrototypeSource : MonoBehaviour {
     public PlatformPrototype PlatformPrototype => assemblingSource.InitPlatformSource.GetPrototype();
     public LoadoutPrototype GetLoadoutPrototype(int index) => initialLoadoutSources[index].GetPrototype();
 
+    private void Awake() {
+        gameObject.SetActive(false);
+    }
+
     public PlayerPrototype Get() {
         return new PlayerPrototype {
             initialLoadouts = GetLoadoutPrototypes(),

@@ -18741,11 +18741,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1000, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
       propertyPath: m_Name
-      value: Weapon Reload Display
+      value: Aiming Display
       objectReference: {fileID: 0}
     - target: {fileID: 1000, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1001, guid: 9c55e6db87414ddc9c40ce778410f64a, type: 3}
       propertyPath: m_LocalPosition.x
