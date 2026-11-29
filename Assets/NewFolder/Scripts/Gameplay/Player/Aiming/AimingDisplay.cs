@@ -20,6 +20,12 @@ public class AimingDisplay : MonoBehaviour {
 
     private readonly List<ReloadWidgetItem> entries = new();
 
+    private void Awake() {
+        for (int i = 0; i < layoutContainer.childCount; i++) {
+            Destroy(layoutContainer.GetChild(i).gameObject);
+        }
+    }
+
     public void SetReloadStates(IReadOnlyList<ReloadWidgetState> states) {
         while (entries.Count < states.Count) {
             entries.Add(CreateEntry());
