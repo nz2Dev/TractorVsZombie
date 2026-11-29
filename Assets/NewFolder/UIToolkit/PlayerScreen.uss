@@ -65,4 +65,15 @@
 .hint-label {
     font-size: 24px;
     color: rgb(255, 255, 255);
+    max-width: 526px;
+    white-space: normal;
+    background-color: rgba(0, 0, 0, 0.97);
+    padding-top: 27px;
+    padding-right: 27px;
+    padding-bottom: 27px;
+    padding-left: 27px;
+    border-top-left-radius: 32px;
+    border-top-right-radius: 32px;
+    border-bottom-right-radius: 32px;
+    border-bottom-left-radius: 32px;
 }
