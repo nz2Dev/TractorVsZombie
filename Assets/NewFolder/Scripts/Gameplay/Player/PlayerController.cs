@@ -8,10 +8,12 @@ public class PlayerController {
     private readonly AimingController aimingController;
     private readonly CollectingController collectingController;
     private readonly CameraController cameraController;
+    private readonly HintsController hintsController;
 
     public PlayerController(DrivingController drivingController, AssemblingController assemblingController, LoaderController loaderController,
         SelectingController selectingController, AimingController aimingController, 
-        CollectingController collectingController, CameraController cameraController) {
+        CollectingController collectingController, CameraController cameraController,
+        HintsController hintsController) {
         
         this.drivingController = drivingController;
         this.assemblingController = assemblingController;
@@ -20,6 +22,7 @@ public class PlayerController {
         this.aimingController = aimingController;
         this.collectingController = collectingController;
         this.cameraController = cameraController;
+        this.hintsController = hintsController;
     }
 
     public bool HasUnits => assemblingController.ControlledUnitsCount > 0;
@@ -58,6 +61,7 @@ public class PlayerController {
         aimingController.Update();
         collectingController.Update();
         cameraController.Update();
+        hintsController.Update();
     }
 
 }

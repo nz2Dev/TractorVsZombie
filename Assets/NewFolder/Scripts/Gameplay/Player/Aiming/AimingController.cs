@@ -13,6 +13,9 @@ public class AimingController {
     private readonly AimingView view;
     private readonly AimingModel model;
 
+    public bool HasManuallyControlledWeapons => model.ManuallyControlledWeapons.Count > 0;
+    public bool IsFireInputActive => model.FireInput;
+
     public AimingController(AimingView view, WeaponController weaponController, 
         HitboxSystem hitboxSystem, CollisionService collisionService) {
         this.view = view;
