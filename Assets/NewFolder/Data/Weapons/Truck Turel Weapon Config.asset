@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: NewFolder::WeaponConfig
   cooldownSec: 0.3
   aimConfig:
-    type: 1
+    type: 0
     range: 40
     speed: 30

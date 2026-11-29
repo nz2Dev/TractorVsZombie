@@ -40,12 +40,33 @@ public class SelectingController {
         this.prototype = prototype;
     }
 
-    public void Update() {
-        SynchronizeOptions();
-        ReadInput();
+    public void ResetDefaultSelection() {
+        model.SelectionResetRequested = true;
     }
 
-    private void SynchronizeOptions() {
+    public void Update() {
+        var onStateChanged = false;
+        SynchronizeOptions(ref onStateChanged);
+        CheckSelectionReset(ref onStateChanged);
+        ReadInput(ref onStateChanged);
+        if (onStateChanged) {
+            OnSelectionChanged();
+        }
+    }
+
+    private void CheckSelectionReset(ref bool onStateChanged) {
+        if (model.SelectionResetRequested) {
+            model.SelectionResetRequested = false;
+            model.SelectedCategories.Clear();
+            onStateChanged = true;
+            if (prototype.selectFirstCategoryByDefault && model.Categories.Count > 0) {
+                model.SelectedCategories.Add(model.Categories[0]);
+                model.SelectedCategoryState = 0 + (prototype.mouseWheelIncludesUnselectedState ? 1 : 0);
+            }
+        }
+    }
+
+    private void SynchronizeOptions(ref bool onStateChanged) {
         var availableOptions = new List<SelectionOption>();
         foreach (var platformId in assemblingController.ControlledPlatformIds)
             availableOptions.Add(new SelectionOption(platformId, SelectionEntityType.Platform));
@@ -92,19 +113,17 @@ public class SelectingController {
         
         if (addedCategories.Count > 0 || removedCategories.Count > 0 || 
             addedOptions.Count > 0 || removedOptions.Count > 0 || optionCategoriesChanged) {
-            OnSelectionChanged();
+            onStateChanged = true;
         }
     }
 
-    private void ReadInput() {
-        bool selectionChanged = false;
-
+    private void ReadInput(ref bool onStateChanged) {
         if (ReadMouseWheelDelta(out var wheelDelta)) {
             var statesCount = model.Categories.Count +
                 (prototype.mouseWheelIncludesUnselectedState ? 1 : 0);
             
             if (statesCount > 0) {
-                selectionChanged = true;
+                onStateChanged = true;
                 var direction = wheelDelta > 0 ? 1 : -1;
                 model.SelectedCategoryState =
                     (model.SelectedCategoryState + direction + statesCount)
@@ -119,7 +138,7 @@ public class SelectingController {
         }
 
         if (ReadSelectionIndexPressed(out var pressedIndex)) {
-            selectionChanged = true;
+            onStateChanged = true;
             if (pressedIndex < model.Categories.Count) {
                 var pressedCategory = model.Categories[pressedIndex];
                 if (!model.SelectedCategories.Remove(pressedCategory)) {
@@ -130,7 +149,7 @@ public class SelectingController {
         }
 
         if (ReadSelectAllPressed()) {
-            selectionChanged = true;
+            onStateChanged = true;
             model.SelectedCategories.Clear();
             model.SelectedCategories.AddRange(model.Categories);
         }
@@ -139,11 +158,7 @@ public class SelectingController {
         var activationInput = ReadActivationKey();
         model.SelectionActivated = activationInput;
         if (previousActivation != activationInput) {
-            selectionChanged = true;
-        }
-
-        if (selectionChanged) {
-            OnSelectionChanged();
+            onStateChanged = true;
         }
     }
 

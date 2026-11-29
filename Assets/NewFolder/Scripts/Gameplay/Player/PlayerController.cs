@@ -40,9 +40,12 @@ public class PlayerController {
             platformPosition += directionStep;
         }
         
+        selectingController.ResetDefaultSelection();
+        // fix: this doesn't work, as assembling state is dirty before update is called
         foreach (var loadout in prototype.initialLoadouts ?? new LoadoutPrototype[0]) {
+            // todo make it double buffered with request list or pending state inside
             loaderController.TryPlace(loadout);
-        }       
+        }
     }
 
     public void Update() {

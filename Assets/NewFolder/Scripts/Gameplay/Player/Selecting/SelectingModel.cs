@@ -8,4 +8,5 @@ public class SelectingModel {
     public List<SelectionOption> SelectedOptions { get; } = new();
     public List<WeaponCategory> Categories { get; } = new ();
     public List<WeaponCategory> SelectedCategories { get;} = new ();
+    public bool SelectionResetRequested { get; set; }
 }
