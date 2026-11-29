@@ -9,5 +9,8 @@
         <ui:VisualElement name="gameover-container" style="flex-direction: row; flex-wrap: wrap; justify-content: center; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; background-color: rgba(0, 0, 0, 0.14); padding-top: 84px; padding-right: 84px; padding-bottom: 84px; padding-left: 84px; display: flex;">
             <ui:Label text="Game Over" style="-unity-text-align: upper-center; font-size: 76px; color: rgb(255, 255, 255); -unity-font-style: bold;"/>
         </ui:VisualElement>
+        <ui:VisualElement name="mouse-control-instructions" style="flex-direction: row; flex-wrap: wrap; align-items: center; position: absolute; top: 0; right: 0; margin-top: 57px; margin-right: 57px; margin-bottom: 57px; margin-left: 57px;">
+            <ui:Label enable-rich-text="true" text="Press RMB &lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-right-click&quot;&gt; to take manual controll of selected weaapons. Press LMB &lt;sprite=&quot;MouseControlHints&quot; name=&quot;mouse-left-click&quot;&gt; to fire." class="hint-label" style="-unity-font-style: normal; max-width: 495px; white-space: normal; font-size: 30px;"/>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
