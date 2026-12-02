@@ -7,6 +7,7 @@ public class CanvasRig : MonoBehaviour {
     [NonNull, SerializeField] private Canvas canvas;
     [Space]
     [SerializeField] private bool localSideOffset = false;
+    [SerializeField] private bool aimSideOffset = false;
     [SerializeField] private Vector3 sideOffsetDir = Vector3.left;
     [Range(0f, 5f), SerializeField] private float sideOffset;
     [Space]
@@ -41,6 +42,10 @@ public class CanvasRig : MonoBehaviour {
 
     private void ApplyOffset() {
         var resolvedSideOffsetDir = localSideOffset ? transform.rotation * sideOffsetDir : sideOffsetDir;
+        if (aimSideOffset) {
+            var aimSideOffset = Vector3.ProjectOnPlane(aimTransform.forward, Vector3.up);
+            resolvedSideOffsetDir = aimSideOffset.normalized;
+        }
         var offset = resolvedSideOffsetDir * sideOffset + Vector3.up * upOffset;
         canvas.transform.position = transform.position + offset;
     }

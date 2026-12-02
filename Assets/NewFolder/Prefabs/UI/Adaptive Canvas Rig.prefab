@@ -47,6 +47,7 @@ MonoBehaviour:
   aimTransform: {fileID: 0}
   canvas: {fileID: 0}
   localSideOffset: 0
+  aimSideOffset: 1
   sideOffsetDir: {x: 1, y: 0, z: 0}
   sideOffset: 1.54
   upOffset: 5
