@@ -38,12 +38,21 @@ public class HintsController {
     }
 
     public void Update() {
-        TryShowDrivingHint();
-        TryHideDrivingHint();
-        TryShowFireHint();
-        TryHideFireHint();
-        TryShowSelectionHint();
-        TryHideSelectionHint();
+        if (Application.isEditor && !prototype.showHintsInDev)
+            return;
+        
+        if (prototype.enableDrivingHint) {
+            TryShowDrivingHint();
+            TryHideDrivingHint();
+        }
+        if (prototype.enableFireHint) {
+            TryShowFireHint();
+            TryHideFireHint();
+        }
+        if (prototype.enableSelectionHint) {
+            TryShowSelectionHint();
+            TryHideSelectionHint();
+        }
     }
 
     private void TryShowDrivingHint() {

@@ -13931,8 +13931,12 @@ MonoBehaviour:
     displayPrefab: {fileID: 759353124}
     hideCursorWhenVisible: 1
   hintsSource:
+    showHintsInDev: 1
+    enableDrivingHint: 1
     displayPrefab: {fileID: 396773648}
     drivingHintDisplayDuration: 5
+    enableAimHint: 0
+    enableFireHint: 0
   collectingSource:
     config: {fileID: 11400000, guid: 76193696b3051417a884b42c2a210830, type: 2}
   selectingSource:
