@@ -10,6 +10,12 @@ public class DrivingController {
     private DrivingInput input;
     private VehicleState truckVehicleState;
 
+    public Vector3 DriverPosition => truckVehicleState.pose.position;
+    public Vector3 DriverForward => truckVehicleState.pose.rotation * Vector3.forward;
+    public bool AnyDrivingInputPressed 
+        => Mathf.Abs(input.direction) > float.Epsilon
+        || Mathf.Abs(input.steering) > float.Epsilon;
+
     public DrivingController(TruckController truckController, VehicleSystem vehicleSystem, PlatformController platformController,
         AssemblingController assemblingController) {
         this.truckController = truckController;

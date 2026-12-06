@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -7,8 +8,13 @@ public class HintsController {
     private readonly HintsView view;
     private readonly AimingController aimingController;
     private readonly SelectingController selectingController;
+    private readonly DrivingController drivingController;
     private readonly HashSet<WeaponCategory> trackedSelectedCategories = new();
+    private HintsPrototype prototype;
 
+    private bool drivingHintShown;
+    private bool drivingHintDisplayed;
+    private float drivingInputDuration;
     private float manualControlDuration;
     private float fireInputDuration;
     private bool fireHintDisplayed;
@@ -17,20 +23,51 @@ public class HintsController {
     private bool selectionHintShown;
     private int selectedCategoryChanges;
 
-    public HintsController(HintsView view, AimingController aimingController, 
-        SelectingController selectingController) {
+    public HintsController(HintsView view, AimingController aimingController,
+        SelectingController selectingController, DrivingController drivingController) {
         this.view = view;
         this.aimingController = aimingController;
         this.selectingController = selectingController;
         view.SetFireHintDisplayed(false);
         view.SetSelectionHintDisplayed(false);
+        this.drivingController = drivingController;
+    }
+
+    internal void Init(HintsPrototype hintsPrototype) {
+        this.prototype = hintsPrototype;
     }
 
     public void Update() {
+        TryShowDrivingHint();
+        TryHideDrivingHint();
         TryShowFireHint();
         TryHideFireHint();
         TryShowSelectionHint();
         TryHideSelectionHint();
+    }
+
+    private void TryShowDrivingHint() {
+        if (drivingHintShown)
+            return;
+
+        drivingInputDuration = 0f;
+        view.ShowDrivingHint(prototype.drivingDisplayPrefab);
+        drivingHintShown = true;
+        drivingHintDisplayed = true;
+    }
+
+    private void TryHideDrivingHint() {
+        if (!drivingHintDisplayed)
+            return;
+        
+        view.UpdateDrivingHintPose(drivingController.DriverPosition, drivingController.DriverForward);
+        if (drivingController.AnyDrivingInputPressed)
+            drivingInputDuration += Time.deltaTime;
+
+        if (drivingInputDuration > prototype.drivingHintDisplayDuration) {
+            drivingHintDisplayed = false;
+            view.RemoveDrivingHint();
+        }
     }
 
     private void TryShowFireHint() {

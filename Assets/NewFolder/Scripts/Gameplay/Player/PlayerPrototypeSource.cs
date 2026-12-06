@@ -7,6 +7,7 @@ public class PlayerPrototypeSource : MonoBehaviour {
     [SerializeField] private AssemblingSource assemblingSource;
     [SerializeField] private LoaderSource loaderSource;
     [SerializeField] private AimingSource aimingSource;
+    [SerializeField] private HintsSource hintsSource;
     [SerializeField] private CollectingSource collectingSource;
     [SerializeField] private SelectingSource selectingSource;
     [Space]
@@ -28,6 +29,7 @@ public class PlayerPrototypeSource : MonoBehaviour {
             initialPlatformCount = initialPlatformCount,
             initialTruckPrototype = initTruckSource.GetPrototype(),
             aimingPrototype = aimingSource.Get(),
+            hintsPrototype = hintsSource.Get(),
             assemblingPrototype = assemblingSource.Get(),
             collectingPrototype = collectingSource.Get(),
             selectingPrototype = selectingSource.Get(),

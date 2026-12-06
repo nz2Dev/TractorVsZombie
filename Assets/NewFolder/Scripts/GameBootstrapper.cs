@@ -233,15 +233,16 @@ public class GameBootstrapper : MonoBehaviour {
         var loaderController = new LoaderController(platformController, assemblingController);
         var selectingController = new SelectingController(new SelectingView(uiDocument), platformUI, 
             truckUI, assemblingController, platformController, truckController, aimingController);
+        var drivingController = new DrivingController(truckController, vehicleSystem, platformController, assemblingController);
         playerController = new PlayerController(
-            new DrivingController(truckController, vehicleSystem, platformController, assemblingController),
+            drivingController,
             assemblingController,
             loaderController,
             selectingController,
             aimingController,
             new CollectingController(rewardController, assemblingController, loaderController),
             new CameraController(new CameraView(cameraManager), assemblingController),
-            new HintsController(new HintsView(uiDocument), aimingController, selectingController)
+            new HintsController(new HintsView(uiDocument), aimingController, selectingController, drivingController)
         );
 
         rewardSpawnController = new RewardSpawnController(rewardController, playerController);

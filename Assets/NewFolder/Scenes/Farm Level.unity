@@ -8067,6 +8067,143 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4af44f9c9710d4d8d90a06ab5dddc676, type: 3}
   m_Name: 
   m_EditorClassIdentifier: NewFolder::WeaponSource
+--- !u!1001 &396773646
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 538936286}
+    m_Modifications:
+    - target: {fileID: 1000, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_Name
+      value: Driving Input Display
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 8.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -14.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000035762784
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 3.9071002
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3003, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4003, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_Color.b
+      value: 0.16078432
+      objectReference: {fileID: 0}
+    - target: {fileID: 4003, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_Color.g
+      value: 0.12156863
+      objectReference: {fileID: 0}
+    - target: {fileID: 4003, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+      propertyPath: m_Color.r
+      value: 0.078431375
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+--- !u!4 &396773647 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1001, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+  m_PrefabInstance: {fileID: 396773646}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &396773648 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1003, guid: 61c7d87fdcd54c2c9e84bcaf5ae703c9, type: 3}
+  m_PrefabInstance: {fileID: 396773646}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a5aa4d874fc4439bf1dd596a89dd984, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewFolder::DrivingInputDisplay
 --- !u!1 &398501192
 GameObject:
   m_ObjectHideFlags: 0
@@ -13793,6 +13930,9 @@ MonoBehaviour:
   aimingSource:
     displayPrefab: {fileID: 759353124}
     hideCursorWhenVisible: 1
+  hintsSource:
+    displayPrefab: {fileID: 396773648}
+    drivingHintDisplayDuration: 5
   collectingSource:
     config: {fileID: 11400000, guid: 76193696b3051417a884b42c2a210830, type: 2}
   selectingSource:
@@ -13817,6 +13957,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 759353123}
+  - {fileID: 396773647}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &545409507

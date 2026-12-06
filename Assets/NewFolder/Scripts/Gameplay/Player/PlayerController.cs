@@ -36,6 +36,7 @@ public class PlayerController {
         selectingController.Init(prototype.selectingPrototype);
         
         assemblingController.SpawnDriver(prototype.initialTruckPrototype);
+        hintsController.Init(prototype.hintsPrototype);
         Vector3 directionStep = prototype.initialTruckPrototype.rotation * Vector3.back * 6;
         Vector3 platformPosition = prototype.initialTruckPrototype.position + directionStep;
         for (int i = 0; i < prototype.initialPlatformCount; i++) {
