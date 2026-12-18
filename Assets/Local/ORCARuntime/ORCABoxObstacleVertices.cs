@@ -30,23 +30,27 @@ public class ORCABoxObstacleVertices : ORCAObstacleVertices {
     }
 
     public override void ReadWorldVertices(List<float3> verticesBuffer) {
+        if (localVertices == null)
+            ComputeLocalVertices();
+
         verticesBuffer.Clear();
         for (int i = 0; i < localVertices.Length; i++)
             verticesBuffer.Add(transform.TransformPoint(localVertices[i]));
     }
 
     private void ComputeLocalVertices() {
+        if (boxCollider == null)
+            boxCollider = GetComponent<BoxCollider>();
+
         localVertices = new float3[4];
-        var boxSize = boxCollider.size;
-        boxSize.Scale(transform.lossyScale);
-        ComputeBoxVerticies(boxSize * 0.5f);
+        ComputeBoxVerticies(boxCollider.size * 0.5f, boxCollider.center);
     }
 
-    private void ComputeBoxVerticies(Vector3 halfSize) {
-        var left = -halfSize.x;
-        var right = halfSize.x;
-        var forward = halfSize.z;
-        var backward = -halfSize.z;
+    private void ComputeBoxVerticies(Vector3 halfSize, Vector3 center) {
+        var left = center.x - halfSize.x;
+        var right = center.x + halfSize.x;
+        var forward = center.z + halfSize.z;
+        var backward = center.z - halfSize.z;
         localVertices[0] = new float3(left, 0, backward);
         localVertices[1] = new float3(left, 0, forward);
         localVertices[2] = new float3(right, 0, forward);

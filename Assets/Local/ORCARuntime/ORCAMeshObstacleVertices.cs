@@ -36,6 +36,9 @@ public class ORCAMeshObstacleVertices : ORCAObstacleVertices {
     }
     
     public override void ReadWorldVertices(List<float3> verticesBuffer) {
+        if (localVertices == null)
+            ComputeLocalVertices();
+
         verticesBuffer.Clear();
         for (int i = 0; i < localVertices.Length; i++)
             verticesBuffer.Add(transform.TransformPoint(localVertices[i]));
