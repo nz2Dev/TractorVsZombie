@@ -10,7 +10,7 @@ using UnityEngine;
 [RequireComponent(typeof(MeshFilter))]
 public class ORCAMeshObstacleVertices : ORCAObstacleVertices {
     
-    [HideInInspector, SerializeField] private MeshFilter meshFilter;
+    private MeshFilter meshFilter;
     
     private float3[] localVertices;
     
@@ -25,6 +25,7 @@ public class ORCAMeshObstacleVertices : ORCAObstacleVertices {
 #endif
 
     private void Awake() {
+        meshFilter = GetComponent<MeshFilter>();
         Assert.NotNull(meshFilter);
         ComputeLocalVertices();
     }
