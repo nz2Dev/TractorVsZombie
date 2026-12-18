@@ -13931,12 +13931,12 @@ MonoBehaviour:
     displayPrefab: {fileID: 759353124}
     hideCursorWhenVisible: 1
   hintsSource:
-    showHintsInDev: 1
+    showHintsInDev: 0
     enableDrivingHint: 1
     displayPrefab: {fileID: 396773648}
     drivingHintDisplayDuration: 5
-    enableAimHint: 0
-    enableFireHint: 0
+    enableSelectionHint: 1
+    enableFireHint: 1
   collectingSource:
     config: {fileID: 11400000, guid: 76193696b3051417a884b42c2a210830, type: 2}
   selectingSource:
@@ -44571,7 +44571,7 @@ Transform:
   m_GameObject: {fileID: 1845013685}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.7, y: 0, z: -49.7}
+  m_LocalPosition: {x: -0.7, y: 0, z: -33.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -44592,7 +44592,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: NewFolder::SpawnerSource
   configSource:
     times: 2
-    interval: 5
+    interval: 3
   spawnSource: {fileID: 5601172961937789344}
 --- !u!43 &1857277984
 Mesh:
@@ -52031,7 +52031,7 @@ MonoBehaviour:
   infantrySource: {fileID: 1909830770}
   armorSource: {fileID: 0}
   shape:
-    width: 2
+    width: 3
     height: 4
     spaceScale: 2
     randomOffset: 0

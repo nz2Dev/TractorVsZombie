@@ -20,7 +20,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 794deb703e8f44644b4f27d9bf53e223, type: 3}
   style:
     startSize: 0.8
-    startColor: {r: 0.9622642, g: 0, b: 0, a: 1}
+    startColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   impactAudioClips:
   - {fileID: 8300000, guid: 80822f22ceb1c428d9c95d9fdb17016d, type: 3}
   - {fileID: 8300000, guid: d0bd95846038b40f2b606547e33cd8a9, type: 3}
