@@ -49,7 +49,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NewFolder::ProductionBuildingSource
   unique: 1
-  uniqueId: 725732334
+  uniqueId: 12498413
   spawnerSource: {fileID: 1761592514706622407}
   visualsPrefab: {fileID: 2588060940734931284}
   healthSource:
@@ -159,8 +159,8 @@ MonoBehaviour:
   infantrySource: {fileID: 0}
   armorSource: {fileID: 0}
   shape:
-    width: 4
-    height: 4
+    width: 5
+    height: 5
     spaceScale: 1
     randomOffset: 1
     randomScale: 1
