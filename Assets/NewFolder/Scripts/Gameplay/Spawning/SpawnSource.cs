@@ -1,6 +1,8 @@
-using UnityEditor;
-
 using UnityEngine;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class SpawnSource : MonoBehaviour {
     
@@ -28,6 +30,7 @@ public class SpawnSource : MonoBehaviour {
         };
     }
 
+#if UNITY_EDITOR
     private void OnDrawGizmos() {
         Handles.matrix = transform.localToWorldMatrix;
         var halfWidth = shape.width * 0.5f * shape.spaceScale;
@@ -40,5 +43,6 @@ public class SpawnSource : MonoBehaviour {
             new(-halfWidth, 0, halfHeight),
         });
     }
+#endif
 
 }

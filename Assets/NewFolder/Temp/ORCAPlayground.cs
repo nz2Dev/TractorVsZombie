@@ -52,5 +52,5 @@ public class ORCAPlayground : MonoBehaviour {
             Gizmos.DrawRay(agent.pos, agent.velocity);
         }
     }
-}
 #endif
+}
