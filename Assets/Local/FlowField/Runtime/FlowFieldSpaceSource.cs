@@ -1,5 +1,3 @@
-using Codice.Client.Common.EventTracking;
-
 using UnityEngine;
 
 [DisallowMultipleComponent]

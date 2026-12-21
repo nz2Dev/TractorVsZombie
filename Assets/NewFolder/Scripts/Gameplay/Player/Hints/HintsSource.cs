@@ -1,7 +1,5 @@
 using System;
 
-using Codice.Client.BaseCommands.CheckIn.Progress;
-
 using UnityEngine;
 
 [Serializable]
