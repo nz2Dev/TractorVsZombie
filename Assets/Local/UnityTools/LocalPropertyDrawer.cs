@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEditor;
 using UnityEngine;
 
@@ -119,3 +120,4 @@ public class LocalPropertyDrawer : PropertyDrawer {
         return referencedGo.transform.IsChildOf(owner.transform);
     }
 }
+#endif
