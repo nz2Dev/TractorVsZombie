@@ -1,7 +1,5 @@
-#if UNITY_EDITOR
 using UnityEngine;
 using UnityEditor;
-using System.Runtime.InteropServices.WindowsRuntime;
 
 [CustomEditor(typeof(VehicleTowing))]
 public class VehicleTowingEditor : Editor {
@@ -30,4 +28,3 @@ public class VehicleTowingEditor : Editor {
     }
 
 }
-#endif

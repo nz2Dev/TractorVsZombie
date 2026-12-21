@@ -1,0 +1,21 @@
+{
+    "name": "ORCARuntime.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:f61cd34067f704e28a5890299a73d59a",
+        "GUID:d8b63aba1907145bea998dd612889d6b",
+        "GUID:1532b8533167f684db3302db9c28528a",
+        "GUID:07dc0289dcb68784ba639854171972b3"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

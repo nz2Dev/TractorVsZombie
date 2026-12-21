@@ -1,4 +1,3 @@
-#if UNITY_EDITOR
 using UnityEngine;
 using UnityEditor;
 
@@ -19,4 +18,3 @@ public class UnityVehicleEditor : Editor {
         base.OnInspectorGUI();
     }
 }
-#endif
