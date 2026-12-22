@@ -2124,7 +2124,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 941018584}
-  m_VersionIndex: 4298
+  m_VersionIndex: 4301
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -3785,7 +3785,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1234284531}
-  m_VersionIndex: 4349
+  m_VersionIndex: 4352
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -8099,7 +8099,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 348528006}
-  m_VersionIndex: 4298
+  m_VersionIndex: 4301
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -9853,7 +9853,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1054930792}
-  m_VersionIndex: 4346
+  m_VersionIndex: 4349
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -10137,7 +10137,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 442106195}
-  m_VersionIndex: 196
+  m_VersionIndex: 199
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -12548,7 +12548,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 461728994}
-  m_VersionIndex: 4349
+  m_VersionIndex: 4352
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -13791,7 +13791,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 538455178}
-  m_VersionIndex: 4298
+  m_VersionIndex: 4301
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -17845,7 +17845,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1183163471}
-  m_VersionIndex: 4346
+  m_VersionIndex: 4349
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -21438,7 +21438,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 2139781604}
-  m_VersionIndex: 4298
+  m_VersionIndex: 4301
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -22681,7 +22681,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 134372286}
-  m_VersionIndex: 4298
+  m_VersionIndex: 4301
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -23957,7 +23957,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 739433998}
-  m_VersionIndex: 4298
+  m_VersionIndex: 4301
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -27744,7 +27744,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1536498532}
-  m_VersionIndex: 4349
+  m_VersionIndex: 4352
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -28800,7 +28800,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 828420429}
-  m_VersionIndex: 2420
+  m_VersionIndex: 2423
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -30291,7 +30291,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 346847181}
-  m_VersionIndex: 4346
+  m_VersionIndex: 4349
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -31744,7 +31744,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 203385862}
-  m_VersionIndex: 4346
+  m_VersionIndex: 4349
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -35645,7 +35645,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 545409507}
-  m_VersionIndex: 4298
+  m_VersionIndex: 4301
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -39274,7 +39274,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1748503245}
-  m_VersionIndex: 2423
+  m_VersionIndex: 2426
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -41242,7 +41242,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 138695748}
-  m_VersionIndex: 4298
+  m_VersionIndex: 4301
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -46463,7 +46463,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 987585692}
-  m_VersionIndex: 196
+  m_VersionIndex: 199
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -50389,7 +50389,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 547784386}
-  m_VersionIndex: 4349
+  m_VersionIndex: 4352
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -51242,10 +51242,6 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 322203061}
-    - target: {fileID: 1053008786935611991, guid: e6c92b1126f5340398d6706a351457ce, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 1205650803}
     - target: {fileID: 1383213719923993957, guid: e6c92b1126f5340398d6706a351457ce, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -51334,10 +51330,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: MLRS Armor Loadout Reward Source
       objectReference: {fileID: 0}
-    - target: {fileID: 6164625064777634265, guid: e6c92b1126f5340398d6706a351457ce, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 1205650803}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -52212,10 +52204,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: MLRS Armor Loadout Source
       objectReference: {fileID: 0}
-    - target: {fileID: 4602759144917439996, guid: 697de765863b048a7a82e00beb0eb422, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 1972339632}
     - target: {fileID: 6875391992970296544, guid: 697de765863b048a7a82e00beb0eb422, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -52224,10 +52212,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Broken Armored Vehicle Geometry
       objectReference: {fileID: 0}
-    - target: {fileID: 7273424665209456242, guid: 697de765863b048a7a82e00beb0eb422, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 1972339632}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

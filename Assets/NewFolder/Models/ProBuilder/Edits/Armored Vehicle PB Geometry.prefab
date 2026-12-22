@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1767390440917992114
+--- !u!1 &561677184199370569
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,26 +8,26 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 270460123480598081}
-  - component: {fileID: 7589267013612945273}
-  - component: {fileID: 5657874856856010587}
-  - component: {fileID: 3463695612866162322}
-  - component: {fileID: 8551922928738439726}
-  - component: {fileID: 3296253035601904032}
+  - component: {fileID: 6591127650837626922}
+  - component: {fileID: 372261039763257842}
+  - component: {fileID: 7400285607843441569}
+  - component: {fileID: 1928036172765669868}
+  - component: {fileID: 7585237048134352578}
+  - component: {fileID: 4318482767090457066}
   m_Layer: 0
-  m_Name: Armored Vehicle Geometry
+  m_Name: Armored Vehicle PB Geometry
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &270460123480598081
+--- !u!4 &6591127650837626922
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1767390440917992114}
+  m_GameObject: {fileID: 561677184199370569}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1, y: 0, z: 2}
@@ -36,13 +36,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7589267013612945273
+--- !u!114 &372261039763257842
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1767390440917992114}
+  m_GameObject: {fileID: 561677184199370569}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb977b126bc1b4f15813dcf9da9bb600, type: 3}
@@ -57,13 +57,13 @@ MonoBehaviour:
   m_EditMode: 0
   m_FlipNormals: 0
   isOnGrid: 1
---- !u!23 &5657874856856010587
+--- !u!23 &7400285607843441569
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1767390440917992114}
+  m_GameObject: {fileID: 561677184199370569}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -106,13 +106,13 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3463695612866162322
+--- !u!114 &1928036172765669868
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1767390440917992114}
+  m_GameObject: {fileID: 561677184199370569}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8233d90336aea43098adf6dbabd606a2, type: 3}
@@ -903,21 +903,21 @@ MonoBehaviour:
   - a: 3
     b: 2
   m_SelectedVertices: 00000000010000000200000003000000
---- !u!33 &8551922928738439726
+--- !u!33 &7585237048134352578
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1767390440917992114}
+  m_GameObject: {fileID: 561677184199370569}
   m_Mesh: {fileID: 0}
---- !u!64 &3296253035601904032
+--- !u!64 &4318482767090457066
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1767390440917992114}
+  m_GameObject: {fileID: 561677184199370569}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2

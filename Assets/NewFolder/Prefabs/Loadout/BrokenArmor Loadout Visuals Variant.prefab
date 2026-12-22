@@ -83,24 +83,24 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 3568926403676701013}
   m_SourcePrefab: {fileID: 100100000, guid: 940f4b094f0954abcbf04e762742bd65, type: 3}
---- !u!23 &648588031664946419 stripped
+--- !u!23 &5881394700007499006 stripped
 MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6168894281570818156, guid: 940f4b094f0954abcbf04e762742bd65, type: 3}
+  m_CorrespondingSourceObject: {fileID: 937459673811714145, guid: 940f4b094f0954abcbf04e762742bd65, type: 3}
   m_PrefabInstance: {fileID: 6673331664804045983}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &3153964936602301903 stripped
+--- !u!23 &7175172185848009924 stripped
 MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 8599990367073685840, guid: 940f4b094f0954abcbf04e762742bd65, type: 3}
+  m_CorrespondingSourceObject: {fileID: 4543915268001837147, guid: 940f4b094f0954abcbf04e762742bd65, type: 3}
   m_PrefabInstance: {fileID: 6673331664804045983}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &3880551927314854508 stripped
+--- !u!23 &7873606458249947745 stripped
 MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7585771101512128243, guid: 940f4b094f0954abcbf04e762742bd65, type: 3}
+  m_CorrespondingSourceObject: {fileID: 3591836831357292286, guid: 940f4b094f0954abcbf04e762742bd65, type: 3}
   m_PrefabInstance: {fileID: 6673331664804045983}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &4255201427242175689 stripped
+--- !u!23 &8312506192631770562 stripped
 MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7463006564400736342, guid: 940f4b094f0954abcbf04e762742bd65, type: 3}
+  m_CorrespondingSourceObject: {fileID: 3442891542519335261, guid: 940f4b094f0954abcbf04e762742bd65, type: 3}
   m_PrefabInstance: {fileID: 6673331664804045983}
   m_PrefabAsset: {fileID: 0}
 --- !u!23 &8769472900331075333 stripped
@@ -127,10 +127,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: NewFolder::EmmisionEffectMaterialProperties
   affectedRenderers:
   - {fileID: 8769472900331075333}
-  - {fileID: 3153964936602301903}
-  - {fileID: 3880551927314854508}
-  - {fileID: 4255201427242175689}
-  - {fileID: 648588031664946419}
+  - {fileID: 8312506192631770562}
+  - {fileID: 7873606458249947745}
+  - {fileID: 7175172185848009924}
+  - {fileID: 5881394700007499006}
   flash: 0
 --- !u!114 &3568926403676701013
 MonoBehaviour:
