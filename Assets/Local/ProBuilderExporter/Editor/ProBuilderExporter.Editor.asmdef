@@ -1,0 +1,20 @@
+{
+    "name": "ProBuilderExporter.Editor",
+    "rootNamespace": "",
+    "references": [
+    "GUID:a01f0e0dbd9c4ef1954aeb382d147a12",
+        "Unity.ProBuilder",
+        "Unity.ProBuilder.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

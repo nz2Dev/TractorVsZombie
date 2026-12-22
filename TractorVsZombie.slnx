@@ -24,5 +24,7 @@
   <Project Path="PrototypeEditor.csproj" />
   <Project Path="Playground.PhysicsForce.PlayTests.csproj" />
   <Project Path="Utils.csproj" />
+  <Project Path="ProBuilderExporter.Editor.csproj" />
+  <Project Path="ProBuilderExporter.csproj" />
   <Project Path="Profiling.csproj" />
 </Solution>
