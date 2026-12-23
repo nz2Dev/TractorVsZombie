@@ -4,6 +4,7 @@
   <Project Path="CreaturesPlaygroundEditor.csproj" />
   <Project Path="UnityTools.csproj" />
   <Project Path="KNNRuntime.csproj" />
+  <Project Path="ProBuilderExporter.Editor.csproj" />
   <Project Path="FlowField.Editor.csproj" />
   <Project Path="FlowField.csproj" />
   <Project Path="Playground.Example.csproj" />
@@ -24,7 +25,6 @@
   <Project Path="PrototypeEditor.csproj" />
   <Project Path="Playground.PhysicsForce.PlayTests.csproj" />
   <Project Path="Utils.csproj" />
-  <Project Path="ProBuilderExporter.Editor.csproj" />
   <Project Path="ProBuilderExporter.csproj" />
   <Project Path="Profiling.csproj" />
 </Solution>
