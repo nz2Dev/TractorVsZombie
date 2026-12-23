@@ -1,11 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 
-using NUnit.Framework;
-
 using Unity.Mathematics;
 
 using UnityEngine;
+using UnityEngine.Assertions;
 
 [RequireComponent(typeof(MeshFilter))]
 public class ORCAMeshObstacleVertices : ORCAObstacleVertices {
@@ -26,7 +25,7 @@ public class ORCAMeshObstacleVertices : ORCAObstacleVertices {
 
     private void Awake() {
         meshFilter = GetComponent<MeshFilter>();
-        Assert.NotNull(meshFilter);
+        Assert.IsNotNull(meshFilter);
         ComputeLocalVertices();
     }
 

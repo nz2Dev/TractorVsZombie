@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
 
-using NUnit.Framework;
-
 using Unity.Mathematics;
 
 using UnityEngine;
+using UnityEngine.Assertions;
 
 [RequireComponent(typeof(BoxCollider))]
 public class ORCABoxObstacleVertices : ORCAObstacleVertices {
@@ -25,7 +24,7 @@ public class ORCABoxObstacleVertices : ORCAObstacleVertices {
 #endif
 
     private void Awake() {
-        Assert.NotNull(boxCollider);
+        Assert.IsNotNull(boxCollider);
         ComputeLocalVertices();
     }
 
