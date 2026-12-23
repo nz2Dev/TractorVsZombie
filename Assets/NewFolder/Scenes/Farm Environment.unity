@@ -881,7 +881,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfa341c2a0616485f93440646b056f9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ORCAHelper::ORCAMeshObstacleTag
-  meshFilter: {fileID: 455411530}
 --- !u!64 &455411529
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1289,7 +1288,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfa341c2a0616485f93440646b056f9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ORCAHelper::ORCAMeshObstacleTag
-  meshFilter: {fileID: 625193663}
 --- !u!64 &625193662
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6898,7 +6896,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfa341c2a0616485f93440646b056f9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ORCAHelper::ORCAMeshObstacleTag
-  meshFilter: {fileID: 1077530812}
 --- !u!114 &1077530818
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7317,7 +7314,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfa341c2a0616485f93440646b056f9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ORCAHelper::ORCAMeshObstacleTag
-  meshFilter: {fileID: 1475366227}
 --- !u!64 &1475366226
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -8262,7 +8258,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfa341c2a0616485f93440646b056f9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ORCAHelper::ORCAMeshObstacleTag
-  meshFilter: {fileID: 1807067399}
 --- !u!64 &1807067398
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -8713,7 +8708,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfa341c2a0616485f93440646b056f9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ORCAHelper::ORCAMeshObstacleTag
-  meshFilter: {fileID: 1862540265}
 --- !u!64 &1862540264
 MeshCollider:
   m_ObjectHideFlags: 0
