@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &3772370142130456505
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 947555831108994620, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+      propertyPath: m_VersionIndex
+      value: 5192
+      objectReference: {fileID: 0}
+    - target: {fileID: 5574664627463424078, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+      propertyPath: m_Name
+      value: Farm House Visuals
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223799884991498133, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223799884991498133, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223799884991498133, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223799884991498133, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223799884991498133, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223799884991498133, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.00000086426724
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223799884991498133, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223799884991498133, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223799884991498133, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223799884991498133, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5574664627463424078, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5402736329437947800}
+    - targetCorrespondingSourceObject: {fileID: 5574664627463424078, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7107892469226727002}
+  m_SourcePrefab: {fileID: 100100000, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+--- !u!23 &3001335172136431927 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2160818283327665806, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+  m_PrefabInstance: {fileID: 3772370142130456505}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8720949481670791159 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5574664627463424078, guid: 6a0c74fcc73754885951601071c0726b, type: 3}
+  m_PrefabInstance: {fileID: 3772370142130456505}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5402736329437947800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8720949481670791159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d110b8c63e62453e97a8efe52e79465, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewFolder::HeadquarterBuildingVisuals
+  newFlashThreashold: 0.5
+--- !u!114 &7107892469226727002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8720949481670791159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4129fda9ad0274fbea90044662445c44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewFolder::EmmisionEffectMaterialProperties
+  affectedRenderers:
+  - {fileID: 3001335172136431927}
+  flash: 0
