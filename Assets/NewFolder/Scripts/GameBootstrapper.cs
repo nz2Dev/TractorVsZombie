@@ -1,5 +1,8 @@
 
+using System.Collections;
+
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class GameBootstrapper : MonoBehaviour {
@@ -48,9 +51,9 @@ public class GameBootstrapper : MonoBehaviour {
         }
     }
 
-    private void Start() {
+    private IEnumerator Start() {
         Build();
-        Init();
+        yield return Init();
     }
 
     private void Build() {
@@ -264,7 +267,12 @@ public class GameBootstrapper : MonoBehaviour {
         );
     }
 
-    private void Init() {
+    private IEnumerator Init() {
+        for (int i = 1; i < SceneManager.sceneCountInBuildSettings; i++) {
+            if (!SceneManager.GetSceneByBuildIndex(i).isLoaded)
+                yield return SceneManager.LoadSceneAsync(i, LoadSceneMode.Additive);
+        }
+
         levelController.Init(GameObject.FindFirstObjectByType<LevelPrototypeSource>().Get());
     }
 
